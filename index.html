@@ -4,56 +4,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7b1720">
+  <meta name="theme-color" content="#681820">
+  <meta name="description" content="A little Christmas celebration from the Crawfords, with love.">
+
   <title>A Christmas to Remember — The Crawfords</title>
+
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <!-- Background ambience -->
+  <!-- CHRISTMAS ATMOSPHERE -->
   <div id="snowfall" aria-hidden="true"></div>
   <div id="ambientLights" aria-hidden="true"></div>
 
-  <!-- Audio -->
-  <audio id="backgroundMusic" loop>
+  <!-- AUDIO -->
+  <audio id="backgroundMusic" loop preload="none">
     <source src="./xmas%20bg%20sound.mp3" type="audio/mpeg">
   </audio>
 
-  <audio id="giftSound">
+  <audio id="giftSound" preload="none">
     <source src="./gift%20unwrap.mp3" type="audio/mpeg">
   </audio>
 
-  <audio id="flipSound">
+  <audio id="flipSound" preload="none">
     <source src="./Flip%20Sound%20Effect.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Header -->
+
+  <!-- HEADER -->
   <header class="site-header">
+
     <div class="site-brand">
-      <span class="brand-small">THE CRAWFORD FAMILY PRESENTS</span>
-      <span class="brand-title">A Christmas to Remember</span>
+      <span class="brand-small">A LITTLE CHRISTMAS CELEBRATION</span>
+      <span class="brand-title">The Crawfords</span>
     </div>
 
     <button
       class="music-toggle"
       id="musicToggle"
+      type="button"
       onclick="toggleMusic()"
       aria-label="Toggle Christmas music"
     >
       ♫ <span>Music</span>
     </button>
+
   </header>
 
 
   <main>
 
-    <!-- PAGE 1: CHRISTMAS POST OFFICE -->
+    <!-- ==================================
+         PAGE 1 — CHRISTMAS POST OFFICE
+    =================================== -->
+
     <section class="page active" id="page1">
 
       <div class="page-content post-office-content">
 
-        <p class="eyebrow">✧ THE CHRISTMAS POST OFFICE ✧</p>
+        <p class="eyebrow">✧ The Christmas Post Office ✧</p>
 
         <h1 class="main-title">
           You've Got a<br>
@@ -65,6 +75,7 @@
           Come closer, there's a letter waiting.
         </p>
 
+
         <div class="post-office-scene">
 
           <div class="envelope-scene">
@@ -74,10 +85,12 @@
               <div class="envelope-back"></div>
 
               <div class="envelope-letter">
+
                 <div class="letter-preview">
                   <p>A little Christmas note</p>
                   <span>For you, with love ♡</span>
                 </div>
+
               </div>
 
               <div class="envelope-front"></div>
@@ -87,8 +100,9 @@
               <button
                 class="wax-seal"
                 id="waxSeal"
+                type="button"
                 onclick="openLetter()"
-                aria-label="Open Christmas letter"
+                aria-label="Open the Christmas envelope"
               >
                 ✧
               </button>
@@ -99,6 +113,7 @@
 
         </div>
 
+
         <p class="envelope-hint" id="envelopeHint">
           tap the little wax seal to open your letter
         </p>
@@ -106,6 +121,7 @@
         <button
           class="primary-button"
           id="readLetterButton"
+          type="button"
           onclick="nextPage(2)"
           hidden
         >
@@ -117,16 +133,21 @@
     </section>
 
 
-    <!-- PAGE 2: A LETTER FROM OUR LITTLE HEARTS -->
+
+    <!-- ==================================
+         PAGE 2 — CHRISTMAS LETTER
+    =================================== -->
+
     <section class="page" id="page2">
 
       <div class="page-content letter-content">
 
-        <p class="eyebrow">✧ A LETTER FROM OUR LITTLE HEARTS ✧</p>
+        <p class="eyebrow">✧ A Letter from Our Little Hearts ✧</p>
 
         <h2 class="section-title">A Christmas Wish for You</h2>
 
-        <div class="letter-paper">
+
+        <article class="letter-paper">
 
           <div class="letter-decoration">✳</div>
 
@@ -161,9 +182,14 @@
 
           <p class="letter-signature">the crawfords. ♡</p>
 
-        </div>
+        </article>
 
-        <button class="primary-button" onclick="nextPage(3)">
+
+        <button
+          class="primary-button"
+          type="button"
+          onclick="nextPage(3)"
+        >
           There's more! <span>↗</span>
         </button>
 
@@ -172,12 +198,16 @@
     </section>
 
 
-    <!-- PAGE 3: LITTLE GIFT SHOP -->
+
+    <!-- ==================================
+         PAGE 3 — LITTLE GIFT SHOP
+    =================================== -->
+
     <section class="page" id="page3">
 
       <div class="page-content gift-content">
 
-        <p class="eyebrow">✧ THE LITTLE GIFT SHOP ✧</p>
+        <p class="eyebrow">✧ The Little Gift Shop ✧</p>
 
         <h2 class="section-title">A Little Present for You</h2>
 
@@ -186,26 +216,34 @@
           Go on, unwrap this one!
         </p>
 
+
         <div class="gift-scene">
 
           <button
             class="christmas-gift"
             id="christmasGift"
+            type="button"
             onclick="openGift()"
             aria-label="Unwrap your Christmas gift"
           >
+
             <span class="gift-bow">✧</span>
+
             <span class="gift-lid"></span>
+
             <span class="gift-box">
               <span class="gift-ribbon"></span>
             </span>
+
           </button>
 
         </div>
 
+
         <p class="gift-hint" id="giftHint">
           a little surprise is tucked inside...
         </p>
+
 
         <div class="gift-video-wrap" id="giftVideo" hidden>
 
@@ -213,14 +251,23 @@
             A little Christmas something, just for you ♡
           </p>
 
-          <video controls playsinline preload="metadata">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+          >
             <source src="./gift%20video.mp4" type="video/mp4">
             Your browser does not support this video.
           </video>
 
         </div>
 
-        <button class="secondary-button" onclick="nextPage(4)">
+
+        <button
+          class="secondary-button"
+          type="button"
+          onclick="nextPage(4)"
+        >
           Visit the memory hall <span>↗</span>
         </button>
 
@@ -229,12 +276,16 @@
     </section>
 
 
-    <!-- PAGE 4: CHRISTMAS MEMORY HALL -->
+
+    <!-- ==================================
+         PAGE 4 — CHRISTMAS MEMORY HALL
+    =================================== -->
+
     <section class="page" id="page4">
 
       <div class="page-content memory-content">
 
-        <p class="eyebrow">✧ THE CHRISTMAS MEMORY HALL ✧</p>
+        <p class="eyebrow">✧ The Christmas Memory Hall ✧</p>
 
         <h2 class="section-title">Little Moments, Forever Kept</h2>
 
@@ -242,6 +293,7 @@
           Christmas is made of little moments worth remembering.
           Leave a photograph here and make this little hall merrier.
         </p>
+
 
         <div class="memory-board" id="memoryBoard">
 
@@ -252,9 +304,11 @@
 
         </div>
 
+
         <div class="memory-upload">
 
           <label for="photoName">Your name</label>
+
           <input
             type="text"
             id="photoName"
@@ -262,24 +316,39 @@
             maxlength="40"
           >
 
-          <label for="photoUpload">Choose your Christmas photograph</label>
+
+          <label for="photoUpload">
+            Choose your Christmas photograph
+          </label>
+
           <input
             type="file"
             id="photoUpload"
             accept="image/*"
           >
 
-          <button class="primary-button" onclick="uploadMemory()">
+
+          <button
+            class="primary-button"
+            type="button"
+            onclick="uploadMemory()"
+          >
             Add to our memory hall <span>↗</span>
           </button>
 
         </div>
 
+
         <p class="small-note">
-          Note: photo uploads are currently saved in this browser only.
+          Photos are currently saved in this browser only.
         </p>
 
-        <button class="secondary-button" onclick="nextPage(5)">
+
+        <button
+          class="secondary-button"
+          type="button"
+          onclick="nextPage(5)"
+        >
           Make a Christmas wish <span>↗</span>
         </button>
 
@@ -288,12 +357,16 @@
     </section>
 
 
-    <!-- PAGE 5: CHRISTMAS WISH TREE -->
+
+    <!-- ==================================
+         PAGE 5 — CHRISTMAS WISH TREE
+    =================================== -->
+
     <section class="page" id="page5">
 
       <div class="page-content wish-content">
 
-        <p class="eyebrow">✧ THE CHRISTMAS WISH TREE ✧</p>
+        <p class="eyebrow">✧ The Christmas Wish Tree ✧</p>
 
         <h2 class="section-title">A Wish Among the Stars</h2>
 
@@ -302,30 +375,39 @@
           Hang your wish upon our tree!
         </p>
 
+
         <div class="wish-tree-scene">
 
           <div class="tree-container">
 
+            <!-- ACTUAL TREE IMAGE FROM GITHUB -->
             <img
-              src="./christmas%20tree.png"
-              alt="Christmas tree decorated for the season"
+              src="./christmas%20tree.PNG"
+              alt="Our Christmas wish tree"
               class="tree-art"
               id="treeArt"
             >
 
-            <div class="ornament-board" id="ornamentBoard"></div>
+            <!-- CLICKABLE WISH ORNAMENTS -->
+            <div
+              class="ornament-board"
+              id="ornamentBoard"
+            ></div>
 
           </div>
 
         </div>
 
+
         <p class="wish-count" id="wishCount">
           ✧ 0 wishes on our tree
         </p>
 
+
         <div class="wish-form">
 
           <label for="wishName">Your name</label>
+
           <input
             type="text"
             id="wishName"
@@ -333,7 +415,9 @@
             maxlength="40"
           >
 
+
           <label for="wish">Your Christmas wish</label>
+
           <textarea
             id="wish"
             placeholder="If Christmas could grant you one little wish..."
@@ -341,11 +425,19 @@
             maxlength="300"
           ></textarea>
 
-          <button class="primary-button" onclick="submitWish()">
+
+          <button
+            class="primary-button"
+            type="button"
+            onclick="submitWish()"
+          >
             Hang my wish <span>✧</span>
           </button>
 
         </div>
+
+
+        <!-- WISH POPUP -->
 
         <div class="wish-popup" id="wishPopup" hidden>
 
@@ -353,13 +445,14 @@
 
             <button
               class="popup-close"
+              type="button"
               onclick="closeWish()"
               aria-label="Close wish"
             >
               ×
             </button>
 
-            <p class="eyebrow">✧ A LITTLE CHRISTMAS WISH ✧</p>
+            <p class="eyebrow">✧ A Little Christmas Wish ✧</p>
 
             <h3 id="popupName"></h3>
 
@@ -369,11 +462,17 @@
 
         </div>
 
+
         <p class="small-note">
-          Note: wishes are currently saved in this browser only.
+          Wishes are currently saved in this browser only.
         </p>
 
-        <button class="secondary-button" onclick="nextPage(6)">
+
+        <button
+          class="secondary-button"
+          type="button"
+          onclick="nextPage(6)"
+        >
           One last little thing <span>↗</span>
         </button>
 
@@ -382,14 +481,19 @@
     </section>
 
 
-    <!-- PAGE 6: CLOSING -->
+
+    <!-- ==================================
+         PAGE 6 — CLOSING
+    =================================== -->
+
     <section class="page" id="page6">
 
       <div class="page-content closing-content">
 
-        <p class="eyebrow">✧ WITH LOVE, FROM OUR LITTLE FAMILY ✧</p>
+        <p class="eyebrow">✧ With Love, from Our Little Family ✧</p>
 
         <h2 class="section-title">Until the Next Christmas</h2>
+
 
         <div class="family-photo-frame">
 
@@ -401,6 +505,7 @@
           >
 
         </div>
+
 
         <div class="closing-message">
 
@@ -424,11 +529,17 @@
 
         </div>
 
+
         <p class="final-greeting">
-          Merry Christmas & Happy Holidays!
+          Merry Christmas &amp; Happy Holidays!
         </p>
 
-        <button class="secondary-button" onclick="nextPage(1)">
+
+        <button
+          class="secondary-button"
+          type="button"
+          onclick="nextPage(1)"
+        >
           Visit again <span>↻</span>
         </button>
 
@@ -439,24 +550,69 @@
   </main>
 
 
-  <!-- PAGE NAVIGATION -->
+
+  <!-- ==================================
+       PAGE NAVIGATION
+  =================================== -->
+
   <nav class="page-navigation" aria-label="Page navigation">
 
-    <button class="page-dot active" data-page="1" aria-label="Page 1"></button>
-    <button class="page-dot" data-page="2" aria-label="Page 2"></button>
-    <button class="page-dot" data-page="3" aria-label="Page 3"></button>
-    <button class="page-dot" data-page="4" aria-label="Page 4"></button>
-    <button class="page-dot" data-page="5" aria-label="Page 5"></button>
-    <button class="page-dot" data-page="6" aria-label="Page 6"></button>
+    <button
+      class="page-dot active"
+      type="button"
+      data-page="1"
+      aria-label="Page 1"
+    ></button>
+
+    <button
+      class="page-dot"
+      type="button"
+      data-page="2"
+      aria-label="Page 2"
+    ></button>
+
+    <button
+      class="page-dot"
+      type="button"
+      data-page="3"
+      aria-label="Page 3"
+    ></button>
+
+    <button
+      class="page-dot"
+      type="button"
+      data-page="4"
+      aria-label="Page 4"
+    ></button>
+
+    <button
+      class="page-dot"
+      type="button"
+      data-page="5"
+      aria-label="Page 5"
+    ></button>
+
+    <button
+      class="page-dot"
+      type="button"
+      data-page="6"
+      aria-label="Page 6"
+    ></button>
 
   </nav>
 
 
+
+  <!-- FOOTER -->
+
   <footer class="site-footer">
-    <p>made with love, a little sparkle & plenty of christmas cheer. ♡</p>
+    <p>
+      made with love, a little sparkle &amp; plenty of christmas cheer. ♡
+    </p>
   </footer>
 
 
+  <!-- JAVASCRIPT -->
   <script src="./script.js"></script>
 
 </body>
