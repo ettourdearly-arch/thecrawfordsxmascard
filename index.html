@@ -33,6 +33,7 @@
   <!-- SNOWFALL -->
   <div id="snowfall"></div>
 
+
   <!-- HEADER -->
   <header class="site-header">
 
@@ -58,7 +59,9 @@
 
       <div class="page-content post-office-content">
 
-        <p class="eyebrow">A Special Delivery for You</p>
+        <p class="eyebrow">
+          A Special Delivery for You
+        </p>
 
         <h1 class="main-title">
           Christmas Post Office
@@ -76,10 +79,12 @@
             <div class="envelope-back"></div>
 
             <div class="envelope-letter">
+
               <div class="letter-preview">
                 <strong>To someone dear,</strong>
                 <span>A little Christmas note awaits...</span>
               </div>
+
             </div>
 
             <div class="envelope-front"></div>
@@ -124,7 +129,9 @@
 
       <div class="page-content letter-content">
 
-        <p class="eyebrow">Written with Love</p>
+        <p class="eyebrow">
+          Written with Love
+        </p>
 
         <h2 class="section-title handwritten-title">
           A Christmas Note for You
@@ -175,7 +182,9 @@
 
       <div class="page-content gift-content">
 
-        <p class="eyebrow">A Little Something for You</p>
+        <p class="eyebrow">
+          A Little Something for You
+        </p>
 
         <h2 class="section-title handwritten-title">
           The Little Gift Shop
@@ -186,7 +195,9 @@
           Go on, give it a little tap!
         </p>
 
-        <!-- REPLACED CSS GIFT WITH PNG -->
+
+        <!-- ORIGINAL CSS GIFT BOX -->
+
         <button
           class="christmas-gift"
           id="christmasGift"
@@ -194,41 +205,41 @@
           aria-label="Open your Christmas gift"
         >
 
-          <img
-            src="./the%20gifts.png"
-            alt="A little Christmas gift"
-            class="gift-image"
-          >
+          <div class="gift-box"></div>
+
+          <div class="gift-ribbon"></div>
+
+          <div class="gift-lid"></div>
+
+          <div class="gift-bow"></div>
 
         </button>
 
-        <p class="gift-hint">
+
+        <p class="gift-hint" id="giftHint">
           ✧ click to unwrap your little surprise ✧
         </p>
 
-        <!-- GIFT VIDEO -->
+
+        <!-- PNG GIFT REVEAL -->
+
         <div
-          class="gift-video-wrapper hidden"
-          id="giftVideo"
+          class="gift-surprise hidden"
+          id="giftSurprise"
         >
 
-          <video
-            id="christmasVideo"
-            controls
-            playsinline
-            preload="auto"
+          <img
+            src="./the%20gifts.png"
+            alt="A special Christmas gift from the Crawfords"
+            class="gift-surprise-image"
           >
 
-            <source
-              src="./gift%20video.mp4"
-              type="video/mp4"
-            >
-
-            Your browser does not support the video.
-
-          </video>
+          <p class="gift-reveal-caption">
+            A little something, wrapped with love!
+          </p>
 
         </div>
+
 
         <button
           class="primary-button hidden"
@@ -251,7 +262,9 @@
 
       <div class="page-content memory-content">
 
-        <p class="eyebrow">Little Moments, Forever Treasured</p>
+        <p class="eyebrow">
+          Little Moments, Forever Treasured
+        </p>
 
         <h2 class="section-title handwritten-title">
           Christmas Memory Hall
@@ -263,7 +276,9 @@
           this Christmas together!
         </p>
 
+
         <!-- MEMORY SUBMISSION FORM -->
+
         <form
           class="memory-upload-card"
           id="memoryForm"
@@ -309,7 +324,9 @@
 
         </form>
 
+
         <!-- SHARED MEMORY GALLERY -->
+
         <div
           class="memory-board"
           id="memoryBoard"
@@ -320,6 +337,7 @@
           </p>
 
         </div>
+
 
         <button
           class="primary-button"
@@ -342,7 +360,9 @@
 
       <div class="page-content wish-content">
 
-        <p class="eyebrow">A Wish for the Season</p>
+        <p class="eyebrow">
+          A Wish for the Season
+        </p>
 
         <h2 class="section-title handwritten-title">
           Our Christmas Wish Tree
@@ -354,7 +374,9 @@
           in reading it.
         </p>
 
+
         <!-- CHRISTMAS TREE -->
+
         <div class="tree-container">
 
           <img
@@ -363,13 +385,13 @@
             class="tree-art"
           >
 
-          <!-- WISH ORNAMENTS ARE INSERTED HERE -->
           <div
             class="ornament-board"
             id="ornamentBoard"
           ></div>
 
         </div>
+
 
         <p
           class="wish-count"
@@ -378,7 +400,9 @@
           A tree waiting to be filled with wishes.
         </p>
 
+
         <!-- WISH SUBMISSION FORM -->
+
         <form
           class="wish-form"
           id="wishForm"
@@ -424,6 +448,7 @@
 
         </form>
 
+
         <button
           class="primary-button"
           id="wishNextBtn"
@@ -449,7 +474,9 @@
           Until We Meet Again
         </p>
 
+
         <!-- FAMILY PHOTO -->
+
         <div class="family-photo-frame">
 
           <img
@@ -460,7 +487,9 @@
 
         </div>
 
+
         <!-- CLOSING MESSAGE -->
+
         <div class="closing-message">
 
           <p>
