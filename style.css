@@ -2,8 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 
 /* =========================================
-   THE CRAWFORDS — A CHRISTMAS TO REMEMBER
-   Complete Stylesheet
+   THE CRAWFORDS — CHRISTMAS WEBSITE
 ========================================= */
 
 /* LOCAL FONTS */
@@ -23,8 +22,6 @@
 @font-face {
   font-family: "Priestacy";
   src: url("./Priestacy.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -62,7 +59,7 @@ body {
   min-height: 100vh;
   color: var(--cream);
   font-family: var(--body);
-  background-color: #25392e;
+  background-color: #263b30;
   background-image: url("./main%20bg.JPEG");
   background-position: center;
   background-repeat: no-repeat;
@@ -81,13 +78,6 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
 img {
   display: block;
   max-width: 100%;
@@ -97,7 +87,9 @@ img {
   display: none !important;
 }
 
-/* ATMOSPHERE */
+/* =========================================
+   ATMOSPHERE
+========================================= */
 
 #snowfall {
   position: fixed;
@@ -110,54 +102,69 @@ img {
 .snowflake {
   position: absolute;
   top: -20px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 10px;
+  color: rgba(255, 255, 255, .8);
+  font-size: 9px;
   animation: snowfall linear infinite;
-  text-shadow: 0 0 8px rgba(255,255,255,.5);
 }
 
 @keyframes snowfall {
   to {
-    transform: translate3d(35px, 110vh, 0);
+    transform: translate3d(30px, 110vh, 0);
   }
 }
 
-#ambientLights {
-  pointer-events: none;
-}
-
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 .site-header {
   position: relative;
   z-index: 20;
   width: 100%;
-  min-height: 75px;
-  padding: 18px 6%;
+  min-height: 90px;
+  padding: 14px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 239, 208, 0.2);
-  background: rgba(25, 43, 33, 0.2);
+  border-bottom: 1px solid rgba(255, 239, 208, .2);
+  background: rgba(25, 43, 33, .18);
   backdrop-filter: blur(5px);
 }
 
 .site-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.brand-small,
+.brand-title {
+  font-family: var(--display);
+  font-weight: 400;
   color: var(--cream);
-  font-family: var(--small);
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.brand-small {
+  font-size: 31px;
+  line-height: 1;
+}
+
+.brand-title {
+  font-size: 46px;
+  line-height: .95;
 }
 
 #musicToggle {
-  border: 1px solid rgba(255, 239, 208, 0.45);
+  border: 1px solid rgba(255, 239, 208, .45);
   border-radius: 30px;
-  padding: 9px 16px;
-  background: rgba(255, 248, 235, 0.08);
+  padding: 9px 17px;
+  background: rgba(255, 248, 235, .08);
   color: var(--cream);
   font-family: var(--body);
-  font-size: 14px;
+  font-size: 15px;
   transition: .3s ease;
 }
 
@@ -166,37 +173,9 @@ img {
   color: var(--dark-green);
 }
 
-/* LIGHT DECORATION */
-
-.christmas-lights {
-  position: absolute;
-  inset: -5px 0 auto;
-  display: flex;
-  justify-content: space-around;
-  pointer-events: none;
-}
-
-.christmas-lights span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f8d995;
-  box-shadow: 0 0 12px 3px rgba(255, 220, 150, .65);
-  animation: twinkle 2s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  from {
-    opacity: .45;
-    box-shadow: 0 0 5px rgba(255, 220, 150, .3);
-  }
-  to {
-    opacity: 1;
-    box-shadow: 0 0 14px rgba(255, 220, 150, .9);
-  }
-}
-
-/* PAGE STRUCTURE */
+/* =========================================
+   PAGE STRUCTURE
+========================================= */
 
 main {
   position: relative;
@@ -206,17 +185,17 @@ main {
 .page {
   display: none;
   width: 100%;
-  min-height: calc(100vh - 75px);
+  min-height: calc(100vh - 90px);
   padding: 65px 22px 100px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   text-align: center;
-  animation: pageReveal .8s ease both;
 }
 
 .page.active {
   display: flex;
+  animation: pageReveal .8s ease both;
 }
 
 @keyframes pageReveal {
@@ -224,6 +203,7 @@ main {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -239,19 +219,19 @@ main {
   color: #f1d6a5;
   font-family: var(--small);
   font-size: 13px;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   margin-bottom: 20px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .main-title {
   color: var(--cream);
   font-family: var(--display);
-  font-size: clamp(64px, 10vw, 115px);
+  font-size: clamp(65px, 10vw, 115px);
   font-weight: 400;
-  line-height: .9;
+  line-height: .95;
   margin-bottom: 25px;
-  text-shadow: 0 4px 25px rgba(0,0,0,.18);
+  text-shadow: 0 4px 25px rgba(0, 0, 0, .18);
 }
 
 .section-title {
@@ -267,22 +247,24 @@ main {
   max-width: 560px;
   margin: 0 auto 35px;
   color: rgba(255, 248, 235, .9);
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.65;
 }
 
 .small-note {
   color: rgba(255, 248, 235, .8);
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
 }
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+========================================= */
 
 .primary-button {
   border: 1px solid var(--gold);
   border-radius: 30px;
-  padding: 13px 26px;
+  padding: 13px 27px;
   background: var(--red);
   color: var(--cream);
   font-family: var(--small);
@@ -295,7 +277,7 @@ main {
   background: var(--cream);
   color: var(--deep-red);
   transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(0,0,0,.2);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
 }
 
 .secondary-button {
@@ -307,13 +289,8 @@ main {
   transition: .3s ease;
 }
 
-.secondary-button:hover {
-  background: var(--cream);
-  color: var(--dark-green);
-}
-
 /* =========================================
-   PAGE 1 — CHRISTMAS POST OFFICE
+   PAGE 1 — ENVELOPE
 ========================================= */
 
 #page1 {
@@ -350,7 +327,7 @@ main {
   z-index: 1;
   border-radius: 5px;
   background: #a83b43;
-  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
 }
 
 .envelope-letter {
@@ -363,7 +340,7 @@ main {
   padding: 25px 15px;
   background: var(--paper);
   color: var(--ink);
-  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+  transition: transform 1s cubic-bezier(.2, .8, .2, 1);
 }
 
 .letter-preview {
@@ -423,8 +400,9 @@ main {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #d66a68, #7c202b 75%);
   color: #f8dfb2;
-  font-size: 25px;
-  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  font-family: var(--heading);
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
   transition: transform .35s ease, opacity .35s ease;
 }
 
@@ -470,7 +448,7 @@ main {
   background: var(--paper);
   color: var(--ink);
   text-align: left;
-  box-shadow: 0 20px 55px rgba(0,0,0,.22);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .22);
   border: 1px solid rgba(198, 164, 106, .6);
 }
 
@@ -491,15 +469,16 @@ main {
 
 .letter-signature {
   margin-top: 30px;
+  margin-bottom: 0 !important;
   color: var(--red);
   font-family: var(--display);
-  font-size: 53px;
-  line-height: 1;
+  font-size: clamp(65px, 9vw, 90px);
+  line-height: 1.1;
   text-align: right;
 }
 
 /* =========================================
-   PAGE 3 — LITTLE GIFT SHOP
+   PAGE 3 — GIFT SHOP
 ========================================= */
 
 .gift-scene {
@@ -530,7 +509,7 @@ main {
   border: 2px solid #e7c58a;
   border-radius: 4px;
   background: linear-gradient(135deg, #9c2935, #6f1d29);
-  box-shadow: 0 12px 25px rgba(0,0,0,.25);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .25);
 }
 
 .gift-lid {
@@ -582,7 +561,7 @@ main {
   margin: 35px auto;
   border: 8px solid var(--paper);
   border-radius: 4px;
-  box-shadow: 0 18px 45px rgba(0,0,0,.3);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
 }
 
 #giftVideo video {
@@ -592,7 +571,7 @@ main {
 }
 
 /* =========================================
-   PAGE 4 — CHRISTMAS MEMORY HALL
+   PAGE 4 — MEMORY HALL
 ========================================= */
 
 .memory-upload-panel {
@@ -625,8 +604,8 @@ main {
   padding: 10px 10px 16px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 8px 25px rgba(0,0,0,.2);
-  transform: rotate(var(--tilt, -2deg));
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+  transform: rotate(-2deg);
   transition: transform .3s ease;
 }
 
@@ -647,25 +626,25 @@ main {
 }
 
 /* =========================================
-   PAGE 5 — CHRISTMAS WISH TREE
+   PAGE 5 — WISH TREE
 ========================================= */
 
-.tree-scene {
+.tree-container {
   position: relative;
-  width: min(100%, 580px);
+  width: min(440px, 90vw);
   margin: 15px auto 30px;
 }
 
 .tree-art {
   width: 100%;
-  max-height: 590px;
+  height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 15px 25px rgba(0,0,0,.2));
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, .2));
 }
 
 .ornament-board {
   position: absolute;
-  inset: 0;
+  inset: 12% 16% 14%;
   pointer-events: none;
 }
 
@@ -673,31 +652,32 @@ main {
   position: absolute;
   z-index: 5;
   width: auto;
-  min-width: 42px;
-  max-width: 85px;
-  height: 30px;
-  padding: 0 9px;
-  border: 1px solid rgba(255, 231, 180, .9);
+  min-width: 34px;
+  max-width: 68px;
+  height: 25px;
+  padding: 0 7px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #f1d6a5;
   border-radius: 20px;
-  background: linear-gradient(145deg, #d9b36f, #9b2934);
+  background: linear-gradient(145deg, #c94d51, #81232d);
   color: #fff8e9;
-  font-family: var(--small);
-  font-size: 10px;
-  letter-spacing: .5px;
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 0 10px rgba(255, 215, 132, .5);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, .25);
   pointer-events: auto;
   cursor: pointer;
-  transition: transform .3s ease, box-shadow .3s ease;
+  transition: box-shadow .3s ease;
 }
 
 .wish-ornament:hover {
-  transform: scale(1.12);
-  box-shadow: 0 0 18px rgba(255, 215, 132, .9);
+  box-shadow: 0 0 14px rgba(255, 220, 160, .8);
 }
 
 .wish-form {
@@ -755,19 +735,7 @@ main {
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--gold);
-  box-shadow: 0 20px 60px rgba(0,0,0,.3);
-  animation: popupIn .35s ease both;
-}
-
-@keyframes popupIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px) scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
 }
 
 #wishPopup h3 {
@@ -797,6 +765,45 @@ main {
    PAGE 6 — CLOSING
 ========================================= */
 
+#page6 {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 75px 22px 100px;
+  background-image:
+    linear-gradient(
+      rgba(28, 19, 18, .38),
+      rgba(28, 19, 18, .55)
+    ),
+    url("./main%20bg.JPEG");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+#page6.active .closing-content {
+  animation: closingFadeIn 1.8s ease both;
+}
+
+@keyframes closingFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.closing-content {
+  position: relative;
+  max-width: 760px;
+  padding: 35px 25px;
+}
+
 .family-photo-frame {
   position: relative;
   width: min(100%, 650px);
@@ -804,7 +811,7 @@ main {
   padding: 14px;
   border: 1px solid #d7b779;
   background: var(--paper);
-  box-shadow: 0 20px 55px rgba(0,0,0,.3);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .3);
   transform: rotate(-1deg);
 }
 
@@ -815,22 +822,45 @@ main {
 }
 
 .closing-message {
-  max-width: 580px;
-  margin: 20px auto;
+  max-width: 620px;
+  margin: 35px auto;
   color: var(--cream);
-  font-size: 19px;
-  line-height: 1.7;
+  font-family: var(--body);
+  font-size: clamp(18px, 2.3vw, 22px);
+  line-height: 1.8;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+.closing-message p {
+  margin-bottom: 22px;
+}
+
+.closing-signoff {
+  margin-top: 35px;
+  margin-bottom: 0 !important;
+  font-style: italic;
 }
 
 .closing-signature {
-  margin-top: 20px;
-  color: #f1d6a5;
+  margin-top: 0;
+  color: var(--cream);
   font-family: var(--display);
-  font-size: 58px;
+  font-size: clamp(65px, 10vw, 95px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.final-greeting {
+  margin-top: 38px;
+  color: #f4dfb5;
+  font-family: var(--heading);
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 400;
 }
 
 /* =========================================
-   NAVIGATION
+   PAGE NAVIGATION
 ========================================= */
 
 .page-navigation {
@@ -869,12 +899,20 @@ main {
 
 @media (max-width: 700px) {
   .site-header {
-    min-height: 65px;
-    padding: 15px 20px;
+    min-height: 75px;
+    padding: 12px 20px;
+  }
+
+  .brand-small {
+    font-size: 25px;
+  }
+
+  .brand-title {
+    font-size: 37px;
   }
 
   .page {
-    min-height: calc(100vh - 65px);
+    min-height: calc(100vh - 75px);
     padding: 45px 20px 85px;
   }
 
@@ -902,6 +940,10 @@ main {
     padding: 35px 25px;
   }
 
+  .letter-signature {
+    font-size: 65px;
+  }
+
   .page-navigation {
     right: 12px;
     gap: 10px;
@@ -922,24 +964,32 @@ main {
     padding: 18px;
   }
 
-  .tree-scene {
-    width: 100%;
+  .tree-container {
+    width: min(380px, 88vw);
   }
 
   .wish-ornament {
-    min-width: 35px;
-    max-width: 65px;
-    height: 25px;
-    font-size: 8px;
-    padding: 0 6px;
+    min-width: 30px;
+    max-width: 58px;
+    height: 22px;
+    padding: 0 5px;
+    font-size: 9px;
+  }
+
+  #page6 {
+    padding: 45px 15px 75px;
+  }
+
+  .closing-content {
+    padding: 20px 12px;
+  }
+
+  .closing-message {
+    font-size: 18px;
   }
 
   .family-photo-frame {
     padding: 9px;
-  }
-
-  .closing-signature {
-    font-size: 48px;
   }
 }
 
@@ -956,6 +1006,8 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   *,
