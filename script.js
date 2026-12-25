@@ -13,7 +13,7 @@ const SUPABASE_URL =
   "https://dbeatwqtncwskwifbdza.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "sb_publishable_u76UhF-8DNMQjSGep75Jw_mtbkc2GP";
+  "sb_publishable_u76lUhF-8DNMQjSGep75Jw_mtbkc2GP";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
