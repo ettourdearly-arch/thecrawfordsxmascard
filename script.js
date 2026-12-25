@@ -1,59 +1,116 @@
 
-// ================================================
-// A CHRISTMAS TO REMEMBER — THE CRAWFORDS
-// COMPLETE JAVASCRIPT
-// ================================================
+/* =========================================
+   THE CRAWFORDS — CHRISTMAS WEBSITE
+   Main JavaScript
+========================================= */
 
 
-// 1. SUPABASE CONFIGURATION
+/* =========================================
+   1. SUPABASE CONFIGURATION
+========================================= */
 
 const SUPABASE_URL = "https://dbeatwqtncwskwifbdza.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_u76lUhF-8DNMQjSGep75Jw_mtbkc2GP";
+const SUPABASE_ANON_KEY =
+  "sb_publishable_u76UhF-8DNMQjSGep75Jw_mtbkc2GP";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_ANON_KEY
 );
 
 
-// 2. ELEMENTS
+/* =========================================
+   2. GENERAL ELEMENTS
+========================================= */
 
 const pages = document.querySelectorAll(".page");
-const navDots = document.querySelectorAll(".nav-dot");
+const navigationDots = document.querySelectorAll(".nav-dot");
 
 const backgroundMusic = document.getElementById("backgroundMusic");
-const musicToggle = document.getElementById("musicToggle");
-
 const flipSound = document.getElementById("flipSound");
 const giftSound = document.getElementById("giftSound");
-
-
-// 3. PAGE NAVIGATION
+const musicToggle = document.getElementById("musicToggle");
 
 let currentPage = 1;
+let musicStarted = false;
+
+
+/* =========================================
+   3. SOUND FUNCTIONS
+========================================= */
+
+function playSound(audio) {
+  if (!audio) return;
+
+  audio.currentTime = 0;
+
+  audio.play().catch((error) => {
+    console.log("Audio playback was prevented:", error);
+  });
+}
+
+
+async function startBackgroundMusic() {
+  if (!backgroundMusic || musicStarted) return;
+
+  try {
+    await backgroundMusic.play();
+
+    musicStarted = true;
+
+    musicToggle.textContent = "♫ Music On";
+  } catch (error) {
+    console.log("Music playback was prevented:", error);
+  }
+}
+
+
+musicToggle.addEventListener("click", async () => {
+  if (!backgroundMusic) return;
+
+  if (backgroundMusic.paused) {
+    try {
+      await backgroundMusic.play();
+
+      musicStarted = true;
+      musicToggle.textContent = "♫ Music On";
+    } catch (error) {
+      console.log("Unable to play music:", error);
+    }
+  } else {
+    backgroundMusic.pause();
+    musicToggle.textContent = "♫ Music Off";
+  }
+});
+
+
+/* =========================================
+   4. PAGE NAVIGATION
+========================================= */
 
 function showPage(pageNumber) {
-  if (pageNumber < 1 || pageNumber > 6) return;
+  if (pageNumber < 1 || pageNumber > pages.length) return;
+
+  currentPage = pageNumber;
 
   pages.forEach((page, index) => {
     page.classList.toggle("active", index === pageNumber - 1);
   });
 
-  navDots.forEach((dot) => {
+  navigationDots.forEach((dot) => {
     const dotPage = Number(dot.dataset.page);
+
     dot.classList.toggle("active", dotPage === pageNumber);
   });
-
-  currentPage = pageNumber;
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
 
-  if (pageNumber === 2) {
-    typewriterLetter();
+  if (pageNumber === 2 && !letterStarted) {
+    startLetterTyping();
   }
 
   if (pageNumber === 4) {
@@ -65,57 +122,22 @@ function showPage(pageNumber) {
   }
 }
 
-navDots.forEach((dot) => {
+
+navigationDots.forEach((dot) => {
   dot.addEventListener("click", () => {
-    showPage(Number(dot.dataset.page));
+    const targetPage = Number(dot.dataset.page);
+
+    if (targetPage <= currentPage) {
+      playSound(flipSound);
+      showPage(targetPage);
+    }
   });
 });
 
 
-// 4. MUSIC
-
-let musicStarted = false;
-
-async function startMusic() {
-  if (!backgroundMusic || musicStarted) return;
-
-  try {
-    backgroundMusic.volume = 0.35;
-    await backgroundMusic.play();
-
-    musicStarted = true;
-    musicToggle.textContent = "♫ Music On";
-  } catch (error) {
-    console.log("Music playback was blocked:", error);
-  }
-}
-
-musicToggle.addEventListener("click", async () => {
-  if (!backgroundMusic) return;
-
-  if (backgroundMusic.paused) {
-    try {
-      await backgroundMusic.play();
-      musicToggle.textContent = "♫ Music On";
-      musicStarted = true;
-    } catch (error) {
-      console.log(error);
-    }
-  } else {
-    backgroundMusic.pause();
-    musicToggle.textContent = "♫ Music Off";
-  }
-});
-
-function playSound(audioElement) {
-  if (!audioElement) return;
-
-  audioElement.currentTime = 0;
-  audioElement.play().catch(() => {});
-}
-
-
-// 5. PAGE ONE — ENVELOPE
+/* =========================================
+   5. PAGE 1 — CHRISTMAS ENVELOPE
+========================================= */
 
 const envelope = document.getElementById("envelope");
 const waxSeal = document.getElementById("waxSeal");
@@ -123,21 +145,21 @@ const readLetterBtn = document.getElementById("readLetterBtn");
 
 let envelopeOpened = false;
 
+
 waxSeal.addEventListener("click", () => {
   if (envelopeOpened) return;
 
   envelopeOpened = true;
 
-  startMusic();
-  playSound(flipSound);
+  startBackgroundMusic();
 
-  waxSeal.classList.add("seal-pressed");
   envelope.classList.add("opened");
 
   setTimeout(() => {
     readLetterBtn.classList.remove("hidden");
-  }, 1300);
+  }, 1200);
 });
+
 
 readLetterBtn.addEventListener("click", () => {
   playSound(flipSound);
@@ -145,56 +167,94 @@ readLetterBtn.addEventListener("click", () => {
 });
 
 
-// 6. PAGE TWO — TYPEWRITER LETTER
+/* =========================================
+   6. PAGE 2 — TYPEWRITER LETTER
+========================================= */
 
-let letterHasTyped = false;
+const letterLines = document.querySelectorAll(".typewriter-line");
 
-async function typewriterLetter() {
-  if (letterHasTyped) return;
+const letterNextBtn = document.getElementById("letterNextBtn");
 
-  letterHasTyped = true;
+let letterStarted = false;
+let typingFinished = false;
 
-  const lines = document.querySelectorAll(
-    "#page2 .typewriter-line"
-  );
 
-  for (const line of lines) {
-    const originalText = line.textContent.trim();
+function typeText(element, text, speed) {
+  return new Promise((resolve) => {
+    element.textContent = "";
 
-    line.textContent = "";
-    line.classList.add("typing");
+    let index = 0;
 
-    for (const character of originalText) {
-      line.textContent += character;
+    function typeCharacter() {
+      if (index < text.length) {
+        element.textContent += text.charAt(index);
+        index++;
 
-      await new Promise((resolve) => {
-        setTimeout(resolve, 19);
-      });
+        setTimeout(typeCharacter, speed);
+      } else {
+        resolve();
+      }
     }
 
-    await new Promise((resolve) => {
-      setTimeout(resolve, 450);
-    });
-  }
+    typeCharacter();
+  });
 }
 
-document.getElementById("letterNextBtn").addEventListener("click", () => {
+
+async function startLetterTyping() {
+  if (letterStarted) return;
+
+  letterStarted = true;
+
+  letterNextBtn.disabled = true;
+  letterNextBtn.textContent = "A little moment...";
+
+  const originalTexts = Array.from(letterLines).map((line) => {
+    return line.textContent.trim();
+  });
+
+  letterLines.forEach((line) => {
+    line.textContent = "";
+  });
+
+  for (let i = 0; i < letterLines.length; i++) {
+    await typeText(
+      letterLines[i],
+      originalTexts[i],
+      22
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 450));
+  }
+
+  typingFinished = true;
+
+  letterNextBtn.disabled = false;
+  letterNextBtn.textContent = "A Little Surprise Awaits";
+}
+
+
+letterNextBtn.addEventListener("click", () => {
+  if (!typingFinished) return;
+
   playSound(flipSound);
   showPage(3);
 });
 
 
-// 7. PAGE THREE — GIFT SHOP
+/* =========================================
+   7. PAGE 3 — LITTLE GIFT SHOP
+========================================= */
 
 const christmasGift = document.getElementById("christmasGift");
-const giftVideoWrapper = document.getElementById("giftVideo");
-
-const christmasVideo = document.getElementById("christmasVideo");
+const giftSurprise = document.getElementById("giftSurprise");
+const giftHint = document.getElementById("giftHint");
 const giftNextBtn = document.getElementById("giftNextBtn");
 
 let giftOpened = false;
 
-christmasGift.addEventListener("click", async () => {
+
+christmasGift.addEventListener("click", () => {
   if (giftOpened) return;
 
   giftOpened = true;
@@ -203,48 +263,53 @@ christmasGift.addEventListener("click", async () => {
 
   christmasGift.classList.add("opened");
 
-  setTimeout(async () => {
-    christmasGift.classList.add("hidden");
-    giftVideoWrapper.classList.remove("hidden");
+  giftHint.textContent =
+    "✧ unwrapping your little surprise... ✧";
 
-    if (christmasVideo) {
-      try {
-        await christmasVideo.play();
-      } catch (error) {
-        console.log(
-          "Autoplay was blocked. The visitor can press play manually.",
-          error
-        );
-      }
-    }
+  setTimeout(() => {
+    christmasGift.classList.add("gift-gone");
 
-    giftNextBtn.classList.remove("hidden");
+    setTimeout(() => {
+      christmasGift.classList.add("hidden");
 
-  }, 700);
+      giftSurprise.classList.remove("hidden");
+
+      giftHint.classList.add("hidden");
+
+      giftNextBtn.classList.remove("hidden");
+
+    }, 450);
+
+  }, 800);
 });
 
-giftNextBtn.addEventListener("click", () => {
-  if (christmasVideo) {
-    christmasVideo.pause();
-  }
 
+giftNextBtn.addEventListener("click", () => {
   playSound(flipSound);
   showPage(4);
 });
 
 
-// 8. PAGE FOUR — MEMORY HALL
+/* =========================================
+   8. PAGE 4 — CHRISTMAS MEMORY HALL
+========================================= */
 
 const memoryForm = document.getElementById("memoryForm");
 const memoryName = document.getElementById("memoryName");
 const memoryPhoto = document.getElementById("memoryPhoto");
-const memoryBoard = document.getElementById("memoryBoard");
-const memoryStatus = document.getElementById("memoryStatus");
+
 const memorySubmitBtn = document.getElementById("memorySubmitBtn");
+const memoryStatus = document.getElementById("memoryStatus");
+const memoryBoard = document.getElementById("memoryBoard");
+
+const memoryNextBtn = document.getElementById("memoryNextBtn");
+
+
+/* LOAD MEMORIES */
 
 async function loadMemories() {
   memoryBoard.innerHTML = `
-    <p class="empty-message">Loading our little memories...</p>
+    <p class="empty-message">Gathering our little memories...</p>
   `;
 
   const { data, error } = await supabaseClient
@@ -257,7 +322,7 @@ async function loadMemories() {
 
     memoryBoard.innerHTML = `
       <p class="empty-message">
-        Our memories could not be loaded.
+        Our memories could not be loaded just yet.
         Please try refreshing the page.
       </p>
     `;
@@ -278,16 +343,17 @@ async function loadMemories() {
   }
 
   data.forEach((memory) => {
-    const { data: imageData } = supabaseClient
+    const imageUrl = supabaseClient
       .storage
       .from("christmas-memories")
-      .getPublicUrl(memory.image_path);
+      .getPublicUrl(memory.image_path).data.publicUrl;
 
-    const card = document.createElement("article");
+    const card = document.createElement("div");
+
     card.className = "memory-card";
 
     const image = document.createElement("img");
-    image.src = imageData.publicUrl;
+    image.src = imageUrl;
     image.alt = `Christmas memory from ${memory.name}`;
     image.loading = "lazy";
 
@@ -302,66 +368,83 @@ async function loadMemories() {
 }
 
 
+/* SUBMIT MEMORY */
+
 memoryForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const name = memoryName.value.trim();
-  const photo = memoryPhoto.files[0];
+  const file = memoryPhoto.files[0];
 
-  if (!name || !photo) {
-    memoryStatus.textContent = "Please complete both fields.";
+  if (!name || !file) {
+    memoryStatus.textContent =
+      "Please enter your name and choose a photograph.";
+
     return;
   }
 
-  if (!photo.type.startsWith("image/")) {
-    memoryStatus.textContent = "Please choose an image file.";
+  if (!file.type.startsWith("image/")) {
+    memoryStatus.textContent =
+      "Please upload an image file.";
+
     return;
   }
 
-  if (photo.size > 5 * 1024 * 1024) {
-    memoryStatus.textContent = "Your photo must be smaller than 5 MB.";
+  const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+  if (file.size > MAX_FILE_SIZE) {
+    memoryStatus.textContent =
+      "Your photograph must be smaller than 5 MB.";
+
     return;
   }
 
   memorySubmitBtn.disabled = true;
-  memorySubmitBtn.textContent = "Uploading...";
-  memoryStatus.textContent = "Saving your lovely memory...";
-
-  const safeName = photo.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-
-  const imagePath =
-    `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+  memorySubmitBtn.textContent = "Saving Your Memory...";
+  memoryStatus.textContent = "A little moment is finding its place...";
 
   try {
+    const fileExtension =
+      file.name.split(".").pop().toLowerCase();
+
+    const safeExtension =
+      /^[a-z0-9]+$/.test(fileExtension)
+        ? fileExtension
+        : "jpg";
+
+    const uniqueFileName =
+      `${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExtension}`;
+
+    const filePath = uniqueFileName;
+
     const { error: uploadError } = await supabaseClient
       .storage
       .from("christmas-memories")
-      .upload(imagePath, photo, {
+      .upload(filePath, file, {
         cacheControl: "3600",
-        upsert: false
+        upsert: false,
+        contentType: file.type
       });
 
-    if (uploadError) throw uploadError;
+    if (uploadError) {
+      throw uploadError;
+    }
 
     const { error: insertError } = await supabaseClient
       .from("memories")
       .insert([
         {
           name: name,
-          image_path: imagePath
+          image_path: filePath
         }
       ]);
 
     if (insertError) {
-      await supabaseClient
-        .storage
-        .from("christmas-memories")
-        .remove([imagePath]);
-
       throw insertError;
     }
 
-    memoryStatus.textContent = "Your memory has been added! ♡";
+    memoryStatus.textContent =
+      "Your lovely memory has been added! ♡";
 
     memoryForm.reset();
 
@@ -371,7 +454,7 @@ memoryForm.addEventListener("submit", async (event) => {
     console.error("Memory submission error:", error);
 
     memoryStatus.textContent =
-      "Something went wrong. Please try again.";
+      "Something went wrong while saving your memory. Please try again.";
   } finally {
     memorySubmitBtn.disabled = false;
     memorySubmitBtn.textContent = "Add My Memory";
@@ -379,20 +462,22 @@ memoryForm.addEventListener("submit", async (event) => {
 });
 
 
-document.getElementById("memoryNextBtn").addEventListener("click", () => {
+memoryNextBtn.addEventListener("click", () => {
   playSound(flipSound);
   showPage(5);
 });
 
 
-// 9. PAGE FIVE — CHRISTMAS WISH TREE
+/* =========================================
+   9. PAGE 5 — CHRISTMAS WISH TREE
+========================================= */
 
 const wishForm = document.getElementById("wishForm");
 const wishName = document.getElementById("wishName");
 const wishMessage = document.getElementById("wishMessage");
 
-const wishStatus = document.getElementById("wishStatus");
 const wishSubmitBtn = document.getElementById("wishSubmitBtn");
+const wishStatus = document.getElementById("wishStatus");
 
 const ornamentBoard = document.getElementById("ornamentBoard");
 const wishCount = document.getElementById("wishCount");
@@ -402,9 +487,33 @@ const popupName = document.getElementById("popupName");
 const popupMessage = document.getElementById("popupMessage");
 const closeWishPopup = document.getElementById("closeWishPopup");
 
+const wishNextBtn = document.getElementById("wishNextBtn");
+
+
+/* ORNAMENT POSITIONS */
+
+const ornamentPositions = [
+  { left: 48, top: 8 },
+  { left: 28, top: 20 },
+  { left: 66, top: 24 },
+  { left: 42, top: 34 },
+  { left: 17, top: 43 },
+  { left: 75, top: 45 },
+  { left: 54, top: 53 },
+  { left: 31, top: 61 },
+  { left: 65, top: 68 },
+  { left: 43, top: 77 },
+  { left: 20, top: 76 },
+  { left: 78, top: 82 }
+];
+
+
+/* LOAD WISHES */
 
 async function loadWishes() {
   ornamentBoard.innerHTML = "";
+
+  wishCount.textContent = "Gathering little wishes...";
 
   const { data, error } = await supabaseClient
     .from("wishes")
@@ -415,7 +524,7 @@ async function loadWishes() {
     console.error("Wish loading error:", error);
 
     wishCount.textContent =
-      "Our wishes could not be loaded. Please refresh.";
+      "Our wishes could not be loaded just yet.";
 
     return;
   }
@@ -427,45 +536,39 @@ async function loadWishes() {
     return;
   }
 
-  wishCount.textContent =
-    `${data.length} little wish${data.length === 1 ? "" : "es"} on our tree ♡`;
-
   data.forEach((wish, index) => {
+    const position =
+      ornamentPositions[index % ornamentPositions.length];
+
     const ornament = document.createElement("button");
 
     ornament.type = "button";
     ornament.className = "wish-ornament";
-    ornament.textContent = wish.name;
 
-    const positions = [
-      { left: "43%", top: "5%" },
-      { left: "20%", top: "20%" },
-      { left: "65%", top: "22%" },
-      { left: "37%", top: "35%" },
-      { left: "75%", top: "42%" },
-      { left: "15%", top: "47%" },
-      { left: "48%", top: "55%" },
-      { left: "30%", top: "70%" },
-      { left: "67%", top: "72%" },
-      { left: "48%", top: "85%" }
-    ];
+    ornament.style.left = `${position.left}%`;
+    ornament.style.top = `${position.top}%`;
 
-    const position = positions[index % positions.length];
+    ornament.textContent =
+      wish.name.trim().charAt(0).toUpperCase();
 
-    ornament.style.left = position.left;
-    ornament.style.top = position.top;
+    ornament.setAttribute(
+      "aria-label",
+      `Read a Christmas wish from ${wish.name}`
+    );
 
     ornament.addEventListener("click", () => {
-      popupName.textContent = wish.name;
-      popupMessage.textContent = wish.message;
-
-      wishPopup.classList.remove("hidden");
+      openWishPopup(wish);
     });
 
     ornamentBoard.appendChild(ornament);
   });
+
+  wishCount.textContent =
+    `${data.length} little ${data.length === 1 ? "wish" : "wishes"} hanging on our Christmas tree.`;
 }
 
+
+/* SUBMIT WISH */
 
 wishForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -474,13 +577,16 @@ wishForm.addEventListener("submit", async (event) => {
   const message = wishMessage.value.trim();
 
   if (!name || !message) {
-    wishStatus.textContent = "Please write your name and wish.";
+    wishStatus.textContent =
+      "Please fill in both fields before hanging your wish.";
+
     return;
   }
 
   wishSubmitBtn.disabled = true;
-  wishSubmitBtn.textContent = "Adding your wish...";
-  wishStatus.textContent = "Hanging your little wish...";
+  wishSubmitBtn.textContent = "Hanging Your Wish...";
+  wishStatus.textContent =
+    "Finding a little place on our tree...";
 
   try {
     const { error } = await supabaseClient
@@ -492,9 +598,12 @@ wishForm.addEventListener("submit", async (event) => {
         }
       ]);
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
-    wishStatus.textContent = "Your wish is now on our tree! ♡";
+    wishStatus.textContent =
+      "Your little wish is now part of our tree! ♡";
 
     wishForm.reset();
 
@@ -512,65 +621,89 @@ wishForm.addEventListener("submit", async (event) => {
 });
 
 
-// CLOSE WISH POPUP
+/* =========================================
+   10. WISH POPUP
+========================================= */
 
-closeWishPopup.addEventListener("click", () => {
+function openWishPopup(wish) {
+  popupName.textContent = wish.name;
+  popupMessage.textContent = wish.message;
+
+  wishPopup.classList.remove("hidden");
+}
+
+
+function closePopup() {
   wishPopup.classList.add("hidden");
-});
+}
+
+
+closeWishPopup.addEventListener("click", closePopup);
+
 
 wishPopup.addEventListener("click", (event) => {
   if (event.target === wishPopup) {
-    wishPopup.classList.add("hidden");
+    closePopup();
   }
 });
+
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    wishPopup.classList.add("hidden");
+    closePopup();
   }
 });
 
 
-document.getElementById("wishNextBtn").addEventListener("click", () => {
+wishNextBtn.addEventListener("click", () => {
   playSound(flipSound);
   showPage(6);
 });
 
 
-// 10. SNOWFALL EFFECT
+/* =========================================
+   11. SNOWFALL ANIMATION
+========================================= */
 
-function createSnowfall() {
-  const snowfall = document.getElementById("snowfall");
+const snowfall = document.getElementById("snowfall");
 
+function createSnowflake() {
   if (!snowfall) return;
 
-  for (let i = 0; i < 45; i++) {
-    const snowflake = document.createElement("span");
+  const snowflake = document.createElement("span");
 
-    snowflake.className = "snowflake";
+  snowflake.className = "snowflake";
+  snowflake.textContent = "❄";
 
-    snowflake.style.left = `${Math.random() * 100}%`;
-    snowflake.style.animationDuration = `${6 + Math.random() * 9}s`;
-    snowflake.style.animationDelay = `${Math.random() * 10}s`;
-    snowflake.style.opacity = `${0.3 + Math.random() * 0.7}`;
-    snowflake.style.width = `${2 + Math.random() * 4}px`;
-    snowflake.style.height = snowflake.style.width;
+  snowflake.style.left =
+    `${Math.random() * 100}%`;
 
-    snowfall.appendChild(snowflake);
-  }
+  snowflake.style.fontSize =
+    `${Math.random() * 10 + 8}px`;
+
+  snowflake.style.opacity =
+    `${Math.random() * 0.6 + 0.3}`;
+
+  snowflake.style.animationDuration =
+    `${Math.random() * 7 + 7}s`;
+
+  snowfall.appendChild(snowflake);
+
+  setTimeout(() => {
+    snowflake.remove();
+  }, 15000);
 }
 
 
-// 11. INITIALIZE WEBSITE
+setInterval(createSnowflake, 450);
 
-function initializeWebsite() {
-  createSnowfall();
 
-  showPage(1);
+/* =========================================
+   12. INITIALIZATION
+========================================= */
 
-  console.log(
-    "A Christmas to Remember — The Crawfords ♡"
-  );
-}
+showPage(1);
 
-initializeWebsite();
+console.log(
+  "A Christmas to Remember — The Crawfords ♡"
+);
