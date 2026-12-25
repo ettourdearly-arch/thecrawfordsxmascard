@@ -1,1206 +1,267 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
-
 /* =========================================
-   CUSTOM FONTS
-========================================= */
-
-@font-face {
-  font-family: "Miss Fajardose";
-  src: url("./MissFajardose-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Pine Words";
-  src: url("./pine-words.regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Priestacy";
-  src: url("./Priestacy.otf") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-}
-
-
-/* =========================================
-   ROOT & RESET
+   CHRISTMAS ORIGINAL COLOUR RESTORATION
+   Append at the very bottom of style.css
 ========================================= */
 
 :root {
-  --cream: #f8f1e5;
-  --warm-cream: #eee1cc;
-  --dark-green: #263b30;
-  --forest: #344b3b;
-  --red: #9b4541;
-  --gold: #bd9860;
-  --brown: #604a3b;
-  --text: #514538;
-  --white: #fffaf2;
-  --shadow: rgba(46, 37, 26, 0.16);
+  --cream: #fff8e9;
+  --warm-cream: #f7e5b8;
+  --dark-green: #42151b;
+  --forest: #651b24;
+  --red: #982d36;
+  --gold: #e6c27a;
+  --brown: #42151b;
+  --text: #42151b;
+  --white: #fffaf0;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+/* Restore the original background colours */
 body {
-  min-height: 100vh;
-  font-family: "Cormorant Garamond", serif;
-  color: var(--text);
-  background-color: var(--cream);
-  background-image:
-    linear-gradient(rgba(248, 241, 229, 0.30), rgba(248, 241, 229, 0.30)),
-    url("./main%20bg.JPEG");
+  background-color: #fff8e9;
+  background-image: url("./main%20bg.JPEG");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  overflow-x: hidden;
+  color: #42151b;
 }
 
-button,
-input,
-textarea {
-  font: inherit;
+/* Closing page: no pale white overlay */
+#page6 {
+  background-image: url("./main%20bg.JPEG");
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
-button {
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
-
-
-/* =========================================
-   HEADER
-========================================= */
-
-.site-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 20px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 20;
-}
-
-.site-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.brand-small {
-  font-family: "Pine Words", serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: var(--forest);
-}
-
+/* Main titles */
+.main-title,
+.section-title,
+.closing-eyebrow,
+.closing-signature,
 .brand-title {
-  font-family: "Miss Fajardose", cursive;
-  font-size: 34px;
-  color: var(--dark-green);
+  color: #651b24;
+}
+
+/* Eyebrows and small decorative text */
+.eyebrow,
+.envelope-hint,
+.gift-hint,
+.wish-count {
+  color: #982d36;
+}
+
+/* Body text */
+.page-description,
+.typewriter-line,
+.closing-message p,
+.letter-body {
+  color: #42151b;
+}
+
+/* Header */
+.brand-small {
+  color: #982d36;
 }
 
 #musicToggle {
-  border: 1px solid rgba(52, 75, 59, 0.4);
-  background: rgba(255, 250, 242, 0.65);
-  color: var(--dark-green);
-  padding: 9px 17px;
-  border-radius: 30px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  transition: 0.3s ease;
+  color: #651b24;
+  border-color: #982d36;
+  background: rgba(255, 248, 233, 0.92);
 }
 
 #musicToggle:hover {
-  background: var(--dark-green);
-  color: var(--cream);
+  background: #982d36;
+  color: #fff8e9;
 }
-
 
 /* =========================================
-   PAGE STRUCTURE
+   RED CHRISTMAS ENVELOPE
 ========================================= */
-
-main {
-  width: 100%;
-  min-height: 100vh;
-}
-
-.page {
-  display: none;
-  width: 100%;
-  min-height: 100vh;
-  padding: 115px 22px 105px;
-  justify-content: center;
-  align-items: center;
-}
-
-.page.active {
-  display: flex;
-  animation: pageFade 0.8s ease both;
-}
-
-.page-content {
-  width: min(100%, 850px);
-  margin: auto;
-  text-align: center;
-}
-
-@keyframes pageFade {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.eyebrow {
-  font-family: "Pine Words", serif;
-  font-size: 19px;
-  letter-spacing: 2px;
-  color: var(--red);
-  margin-bottom: 12px;
-}
-
-.main-title {
-  font-family: "Miss Fajardose", cursive;
-  font-size: clamp(55px, 9vw, 100px);
-  line-height: 1.1;
-  color: var(--dark-green);
-  font-weight: normal;
-  margin-bottom: 15px;
-}
-
-.section-title {
-  font-family: "Priestacy", serif;
-  font-weight: normal;
-  color: var(--dark-green);
-  font-size: clamp(42px, 6vw, 65px);
-  line-height: 1.7;
-  padding: 20px 20px 30px;
-  min-height: 135px;
-  overflow: visible;
-  clip-path: none;
-  margin-bottom: 5px;
-}
-
-.page-description {
-  max-width: 570px;
-  margin: 0 auto 28px;
-  font-size: 19px;
-  line-height: 1.7;
-  color: var(--text);
-}
-
-
-/* =========================================
-   PRIMARY BUTTON
-========================================= */
-
-.primary-button {
-  display: inline-block;
-  border: 1px solid var(--dark-green);
-  background: var(--dark-green);
-  color: var(--white);
-  padding: 12px 27px;
-  margin-top: 22px;
-  border-radius: 3px;
-  font-size: 16px;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-}
-
-.primary-button:hover {
-  background: transparent;
-  color: var(--dark-green);
-  transform: translateY(-3px);
-}
-
-.primary-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-
-/* =========================================
-   PAGE 1 — ENVELOPE
-========================================= */
-
-.post-office-content {
-  padding-top: 20px;
-}
-
-.envelope-scene {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 300px;
-  perspective: 1000px;
-}
 
 .envelope {
-  position: relative;
-  width: 290px;
-  height: 190px;
-  background: #e8d4b6;
-  box-shadow: 0 15px 35px var(--shadow);
-  transition: transform 0.5s ease;
+  background: #982d36;
+  box-shadow: 0 15px 35px rgba(66, 21, 27, 0.25);
 }
 
 .envelope-back {
-  position: absolute;
-  inset: 0;
-  background: #e5cfad;
-  z-index: 1;
+  background: #982d36;
 }
 
 .envelope-front {
-  position: absolute;
-  inset: 0;
   background:
-    linear-gradient(145deg, transparent 49.5%, #d7bd98 50%),
-    linear-gradient(215deg, transparent 49.5%, #dfc8a7 50%);
-  z-index: 4;
-}
-
-.envelope-letter {
-  position: absolute;
-  left: 10%;
-  top: 10px;
-  width: 80%;
-  height: 160px;
-  background: var(--white);
-  padding: 25px 15px;
-  z-index: 2;
-  transition: transform 1s ease;
-}
-
-.letter-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--brown);
+    linear-gradient(145deg, transparent 49.5%, #651b24 50%),
+    linear-gradient(215deg, transparent 49.5%, #7d202b 50%);
 }
 
 .envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-left: 145px solid transparent;
-  border-right: 145px solid transparent;
-  border-top: 115px solid #c9aa82;
-  transform-origin: top center;
-  transition: transform 0.8s ease;
-  z-index: 5;
+  border-top-color: #651b24;
+}
+
+.envelope-letter {
+  background: #fff8e9;
+  border: 1px solid #e6c27a;
+}
+
+.letter-preview {
+  color: #42151b;
 }
 
 .wax-seal {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  top: 72px;
-  left: calc(50% - 24px);
-  border-radius: 50%;
-  border: 3px solid #783a34;
-  background: radial-gradient(circle at 35% 30%, #c56a5b, #8d3733);
-  color: #f7e5c4;
-  font-family: Georgia, serif;
-  font-size: 21px;
-  box-shadow: 0 4px 9px rgba(0,0,0,0.25);
-  z-index: 8;
-  transition: opacity 0.4s, transform 0.4s;
+  background: radial-gradient(circle at 35% 30%, #e6c27a, #982d36);
+  border-color: #651b24;
+  color: #fff8e9;
 }
-
-.wax-seal:hover {
-  transform: scale(1.1) rotate(-8deg);
-}
-
-.envelope.opened .wax-seal {
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.4);
-}
-
-.envelope.opened .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope.opened .envelope-letter {
-  transform: translateY(-110px);
-  z-index: 6;
-}
-
-.envelope-hint {
-  font-family: "Pine Words", serif;
-  font-size: 17px;
-  color: var(--red);
-  letter-spacing: 1px;
-}
-
 
 /* =========================================
-   PAGE 2 — LETTER
+   LETTER PAPER
 ========================================= */
 
-.letter-content {
-  max-width: 760px;
-}
-
 .letter-paper {
-  position: relative;
-  width: min(100%, 690px);
-  margin: 0 auto;
-  padding: 48px 55px;
-  background: rgba(255, 250, 242, 0.93);
-  border: 1px solid #d9c6a6;
-  box-shadow: 0 15px 45px var(--shadow);
-  text-align: left;
+  background: rgba(255, 248, 233, 0.97);
+  border-color: #e6c27a;
+  box-shadow: 0 15px 45px rgba(66, 21, 27, 0.18);
 }
 
 .letter-paper::before {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(189, 152, 96, 0.4);
-  pointer-events: none;
-}
-
-.letter-body {
-  position: relative;
-  z-index: 1;
-}
-
-.typewriter-line {
-  font-size: 18px;
-  line-height: 1.9;
-  margin-bottom: 20px;
-  color: #594a3d;
-  overflow-wrap: break-word;
-}
-
-.letter-signoff {
-  margin-top: 27px;
-  margin-bottom: 10px;
+  border-color: rgba(152, 45, 54, 0.28);
 }
 
 .letter-signature {
-  font-family: "Miss Fajardose", cursive;
-  font-size: 45px;
-  line-height: 1.4;
-  color: var(--dark-green);
-  margin-bottom: 0;
+  color: #982d36;
 }
-
 
 /* =========================================
-   PAGE 3 — GIFT BOX
+   CHRISTMAS GIFT
 ========================================= */
 
-.gift-content {
-  padding-top: 10px;
-}
-
-.christmas-gift {
-  position: relative;
-  display: block;
-  width: 220px;
-  height: 210px;
-  margin: 35px auto 10px;
-  border: none;
-  background: transparent;
-  animation: giftWiggle 3s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-@keyframes giftWiggle {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  8% {
-    transform: rotate(-4deg);
-  }
-  16% {
-    transform: rotate(4deg);
-  }
-  24% {
-    transform: rotate(-3deg);
-  }
-  32% {
-    transform: rotate(0deg);
-  }
-}
-
 .gift-box {
-  position: absolute;
-  width: 165px;
-  height: 115px;
-  left: 27px;
-  bottom: 12px;
-  background: linear-gradient(135deg, #a44740, #78332f);
-  border: 3px solid #6c302c;
-  border-radius: 3px;
-  box-shadow: 0 12px 20px rgba(0,0,0,0.18);
-  z-index: 2;
-}
-
-.gift-ribbon {
-  position: absolute;
-  width: 28px;
-  height: 115px;
-  left: 96px;
-  bottom: 12px;
-  background: linear-gradient(90deg, #d9b56e, #f3d99a, #c49a50);
-  z-index: 3;
+  background: linear-gradient(135deg, #982d36, #651b24);
+  border-color: #42151b;
 }
 
 .gift-lid {
-  position: absolute;
-  width: 185px;
-  height: 35px;
-  left: 17px;
-  bottom: 117px;
-  background: linear-gradient(135deg, #b95148, #843a35);
-  border: 3px solid #6c302c;
-  border-radius: 4px;
-  z-index: 4;
-  transform-origin: left bottom;
-  transition: transform 0.8s ease;
+  background: linear-gradient(135deg, #b83b43, #7d202b);
+  border-color: #42151b;
 }
 
-.gift-bow {
-  position: absolute;
-  width: 60px;
-  height: 35px;
-  left: 80px;
-  bottom: 148px;
-  z-index: 5;
+.gift-ribbon {
+  background: linear-gradient(
+    90deg,
+    #bd9149,
+    #f7e5b8,
+    #bd9149
+  );
 }
 
 .gift-bow::before,
 .gift-bow::after {
-  content: "";
-  position: absolute;
-  width: 35px;
-  height: 25px;
-  border: 8px solid #d7b46e;
-  border-radius: 50% 50% 10% 50%;
-}
-
-.gift-bow::before {
-  left: -4px;
-  transform: rotate(25deg);
-}
-
-.gift-bow::after {
-  right: -4px;
-  transform: rotate(65deg);
-}
-
-.christmas-gift.opened {
-  animation: none;
-}
-
-.christmas-gift.opened .gift-lid {
-  transform: translate(-25px, -65px) rotate(-30deg);
-}
-
-.christmas-gift.opened .gift-bow {
-  transform: translateY(-35px);
-  transition: transform 0.7s ease;
-}
-
-.christmas-gift.gift-gone {
-  opacity: 0;
-  transform: scale(0.75);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-  pointer-events: none;
-}
-
-.gift-hint {
-  font-family: "Pine Words", serif;
-  font-size: 18px;
-  color: var(--red);
-  letter-spacing: 1px;
-  margin-top: 10px;
-}
-
-.gift-surprise {
-  width: min(100%, 480px);
-  margin: 25px auto 10px;
-  animation: giftReveal 1s ease both;
-}
-
-@keyframes giftReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.gift-surprise-image {
-  display: block;
-  width: 100%;
-  max-height: 430px;
-  object-fit: contain;
-  margin: auto;
-  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.15));
+  border-color: #e6c27a;
 }
 
 .gift-reveal-caption {
-  font-family: "Miss Fajardose", cursive;
-  font-size: 39px;
-  color: var(--dark-green);
-  margin-top: 12px;
+  color: #982d36;
 }
-
 
 /* =========================================
-   PAGE 4 — MEMORY HALL
+   BUTTONS
 ========================================= */
 
-.memory-content {
-  max-width: 850px;
+.primary-button {
+  background: #982d36;
+  border-color: #982d36;
+  color: #fff8e9;
 }
+
+.primary-button:hover {
+  background: #fff8e9;
+  color: #982d36;
+  border-color: #982d36;
+}
+
+/* =========================================
+   MEMORY & WISH FORM
+========================================= */
 
 .memory-upload-card,
 .wish-form {
-  width: min(100%, 520px);
-  margin: 25px auto 35px;
-  padding: 28px;
-  background: rgba(255, 250, 242, 0.9);
-  border: 1px solid #d9c6a6;
-  box-shadow: 0 10px 30px var(--shadow);
-  text-align: left;
+  background: rgba(255, 248, 233, 0.97);
+  border-color: #e6c27a;
 }
 
 .memory-upload-card label,
 .wish-form label {
-  display: block;
-  margin: 14px 0 7px;
-  color: var(--dark-green);
-  font-size: 17px;
-  font-weight: 600;
+  color: #651b24;
 }
 
 .memory-upload-card input,
 .wish-form input,
 .wish-form textarea {
-  display: block;
-  width: 100%;
-  border: 1px solid #cbb99e;
-  background: #fffdf8;
-  color: var(--text);
-  border-radius: 3px;
-  padding: 12px;
-  outline: none;
-  font-size: 16px;
-}
-
-.memory-upload-card input:focus,
-.wish-form input:focus,
-.wish-form textarea:focus {
-  border-color: var(--forest);
-  box-shadow: 0 0 0 2px rgba(52, 75, 59, 0.1);
-}
-
-.memory-upload-card input[type="file"] {
-  padding: 10px;
-  font-size: 14px;
-}
-
-.wish-form textarea {
-  resize: vertical;
-  min-height: 110px;
-}
-
-.memory-upload-card .primary-button,
-.wish-form .primary-button {
-  width: 100%;
-}
-
-.form-status {
-  margin-top: 13px;
-  font-size: 15px;
-  text-align: center;
-  color: var(--forest);
-  overflow-wrap: anywhere;
-}
-
-.memory-board {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 20px;
-  width: 100%;
-  margin: 30px auto;
-  text-align: left;
-}
-
-.empty-message {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 35px 15px;
-  font-style: italic;
-  font-size: 18px;
+  background: #fffaf0;
+  color: #42151b;
+  border-color: #d6b88a;
 }
 
 .memory-card {
-  background: var(--white);
-  padding: 10px 10px 16px;
-  box-shadow: 0 7px 20px var(--shadow);
-  transform: rotate(-1deg);
-  transition: transform 0.3s ease;
-}
-
-.memory-card:nth-child(even) {
-  transform: rotate(1.5deg);
-}
-
-.memory-card:hover {
-  transform: translateY(-5px) rotate(0deg);
-}
-
-.memory-card img {
-  display: block;
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
+  background: #fff8e9;
 }
 
 .memory-card p {
-  text-align: center;
-  font-family: "Miss Fajardose", cursive;
-  font-size: 32px;
-  color: var(--dark-green);
-  margin-top: 8px;
+  color: #982d36;
 }
-
 
 /* =========================================
-   PAGE 5 — WISH TREE
+   WISH ORNAMENTS & POPUP
 ========================================= */
-
-.wish-content {
-  max-width: 800px;
-}
-
-.tree-container {
-  position: relative;
-  width: min(100%, 460px);
-  margin: 20px auto 15px;
-}
-
-.tree-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 12px rgba(0,0,0,0.12));
-}
-
-.ornament-board {
-  position: absolute;
-  inset: 8% 14% 17%;
-  pointer-events: none;
-}
-
-.wish-ornament {
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  border: 2px solid rgba(255, 244, 215, 0.85);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff8e9;
-  font-size: 11px;
-  font-weight: bold;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.22);
-  cursor: pointer;
-  pointer-events: auto;
-  transition: transform 0.25s ease;
-}
-
-.wish-ornament:hover {
-  transform: scale(1.2);
-}
-
-.wish-ornament:nth-child(4n + 1) {
-  background: #a94c43;
-}
-
-.wish-ornament:nth-child(4n + 2) {
-  background: #d1a34f;
-}
-
-.wish-ornament:nth-child(4n + 3) {
-  background: #526c50;
-}
-
-.wish-ornament:nth-child(4n) {
-  background: #b77b7a;
-}
-
-.wish-count {
-  font-family: "Pine Words", serif;
-  font-size: 18px;
-  color: var(--red);
-  margin: 15px auto;
-}
-
-.wish-form {
-  margin-top: 25px;
-}
-
-
-/* =========================================
-   WISH POPUP
-========================================= */
-
-.wish-popup {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background: rgba(25, 31, 25, 0.65);
-  z-index: 100;
-  animation: popupFade 0.3s ease;
-}
 
 .wish-popup-card {
-  position: relative;
-  width: min(100%, 430px);
-  padding: 45px 35px;
-  background: var(--white);
-  border: 1px solid var(--gold);
-  box-shadow: 0 20px 55px rgba(0,0,0,0.25);
-  text-align: center;
-  animation: popupRise 0.4s ease;
-}
-
-.popup-close {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  border: none;
-  background: transparent;
-  color: var(--brown);
-  font-size: 30px;
+  background: #fff8e9;
+  border-color: #e6c27a;
 }
 
 .wish-popup-card h3 {
-  font-family: "Miss Fajardose", cursive;
-  font-size: 48px;
-  font-weight: normal;
-  color: var(--dark-green);
-  margin-bottom: 12px;
+  color: #982d36;
 }
 
 .wish-popup-card #popupMessage {
-  font-size: 19px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+  color: #42151b;
 }
 
-@keyframes popupFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.popup-close {
+  color: #982d36;
 }
-
-@keyframes popupRise {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 
 /* =========================================
-   PAGE 6 — CLOSING
+   CLOSING
 ========================================= */
 
-#page6 {
-  background:
-    linear-gradient(rgba(248, 241, 229, 0.45), rgba(248, 241, 229, 0.45)),
-    url("./main%20bg.JPEG") center / cover fixed;
-}
-
-.closing-content {
-  max-width: 700px;
-  animation: pageFade 1.2s ease both;
-}
-
-.closing-eyebrow {
-  font-family: "Miss Fajardose", cursive;
-  font-size: clamp(55px, 9vw, 85px);
-  color: var(--dark-green);
-  line-height: 1.5;
-  padding: 10px 0 20px;
-}
-
 .family-photo-frame {
-  width: min(100%, 380px);
-  margin: 10px auto 30px;
-  padding: 12px;
-  background: #fffaf1;
-  border: 1px solid var(--gold);
-  box-shadow: 0 12px 35px var(--shadow);
-  transform: rotate(-1deg);
-}
-
-.family-photo {
-  display: block;
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
-}
-
-.closing-message {
-  max-width: 620px;
-  margin: auto;
-  padding: 0 12px;
-}
-
-.closing-message p {
-  font-size: 19px;
-  line-height: 1.8;
-  margin-bottom: 17px;
-}
-
-.closing-message .closing-signoff {
-  margin-top: 25px;
-  margin-bottom: 0;
+  background: #fff8e9;
+  border-color: #e6c27a;
 }
 
 .closing-signature {
-  font-family: "Miss Fajardose", cursive;
-  font-size: 58px;
-  line-height: 1.5;
-  font-weight: normal;
-  color: var(--dark-green);
-  padding: 0 0 8px;
+  color: #982d36;
 }
 
 .closing-message .final-greeting {
-  font-family: "Priestacy", serif;
-  font-size: 32px;
-  line-height: 1.7;
-  color: var(--red);
-  margin-top: 20px;
+  color: #982d36;
 }
 
-
 /* =========================================
-   PAGE NAVIGATION
+   NAVIGATION
 ========================================= */
 
 .page-navigation {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 11px 17px;
-  background: rgba(255, 250, 242, 0.8);
-  border: 1px solid rgba(189, 152, 96, 0.45);
-  border-radius: 40px;
-  backdrop-filter: blur(8px);
-  z-index: 30;
+  background: rgba(255, 248, 233, 0.95);
+  border-color: rgba(152, 45, 54, 0.35);
 }
 
 .nav-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: none;
-  background: #c5b69e;
-  transition: all 0.3s ease;
+  background: #d9b9a2;
 }
 
 .nav-dot.active {
-  width: 23px;
-  border-radius: 10px;
-  background: var(--dark-green);
-}
-
-
-/* =========================================
-   SNOWFALL
-========================================= */
-
-#snowfall {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.snowflake {
-  position: absolute;
-  top: -20px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 12px;
-  pointer-events: none;
-  animation: snowFall linear forwards;
-  text-shadow: 0 0 5px rgba(255,255,255,0.6);
-}
-
-@keyframes snowFall {
-  to {
-    transform: translateY(110vh) translateX(35px);
-    opacity: 0.15;
-  }
-}
-
-
-/* =========================================
-   RESPONSIVE — TABLET
-========================================= */
-
-@media (max-width: 768px) {
-
-  .site-header {
-    padding: 15px 20px;
-  }
-
-  .brand-small {
-    font-size: 11px;
-  }
-
-  .brand-title {
-    font-size: 29px;
-  }
-
-  .page {
-    padding: 105px 18px 95px;
-  }
-
-  .main-title {
-    font-size: 66px;
-  }
-
-  .section-title {
-    font-size: 48px;
-    line-height: 1.7;
-    min-height: 120px;
-    padding: 18px 15px 25px;
-  }
-
-  .page-description {
-    font-size: 17px;
-  }
-
-  .letter-paper {
-    padding: 38px 35px;
-  }
-
-  .typewriter-line {
-    font-size: 17px;
-  }
-
-  .memory-board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-
-/* =========================================
-   RESPONSIVE — MOBILE
-========================================= */
-
-@media (max-width: 480px) {
-
-  .site-header {
-    padding: 12px 15px;
-  }
-
-  .brand-small {
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-
-  .brand-title {
-    font-size: 25px;
-  }
-
-  #musicToggle {
-    padding: 7px 11px;
-    font-size: 11px;
-  }
-
-  .page {
-    padding: 95px 15px 90px;
-    min-height: 100svh;
-  }
-
-  .eyebrow {
-    font-size: 16px;
-  }
-
-  .main-title {
-    font-size: 54px;
-    line-height: 1.2;
-  }
-
-  .section-title {
-    font-size: 39px;
-    line-height: 1.7;
-    min-height: 120px;
-    padding: 18px 12px 25px;
-    margin-bottom: 0;
-  }
-
-  .page-description {
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  .envelope-scene {
-    min-height: 265px;
-    transform: scale(0.88);
-  }
-
-  .letter-paper {
-    padding: 30px 25px;
-  }
-
-  .typewriter-line {
-    font-size: 16px;
-    line-height: 1.8;
-  }
-
-  .letter-signature {
-    font-size: 40px;
-  }
-
-  .christmas-gift {
-    transform: scale(0.9);
-    margin: 20px auto 0;
-  }
-
-  .christmas-gift.opened {
-    transform: scale(0.9);
-  }
-
-  .gift-surprise {
-    width: 95%;
-  }
-
-  .gift-reveal-caption {
-    font-size: 34px;
-  }
-
-  .memory-upload-card,
-  .wish-form {
-    padding: 20px;
-  }
-
-  .memory-board {
-    gap: 12px;
-  }
-
-  .memory-card img {
-    height: 145px;
-  }
-
-  .memory-card p {
-    font-size: 27px;
-  }
-
-  .tree-container {
-    width: 100%;
-    max-width: 370px;
-  }
-
-  .wish-ornament {
-    width: 25px;
-    height: 25px;
-    font-size: 9px;
-  }
-
-  .closing-eyebrow {
-    font-size: 57px;
-  }
-
-  .family-photo-frame {
-    width: 85%;
-  }
-
-  .closing-message p {
-    font-size: 17px;
-  }
-
-  .closing-signature {
-    font-size: 49px;
-  }
-
-  .closing-message .final-greeting {
-    font-size: 27px;
-  }
-
-  .page-navigation {
-    bottom: 15px;
-    gap: 10px;
-    padding: 9px 14px;
-  }
-
-}
-
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
+  background: #982d36;
 }
