@@ -1,313 +1,116 @@
 
-@font-face {
-  font-family: "Miss Fajardose";
-  src: url("MissFajardose-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
-
-:root {
-  --evergreen: #1f3b2e;
-  --deep-green: #14291f;
-  --cranberry: #7a1f2b;
-  --vanilla: #f2e4d1;
-  --cream: #fff8ed;
-  --cinnamon: #8b4e2f;
-  --gold: #c9a66b;
-  --ink: #392d25;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+/* ===== CHRISTMAS VISUAL REDESIGN ===== */
 
 body {
-  position: relative;
-  min-height: 100vh;
-  margin: 0;
-  overflow-x: hidden;
-  color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
-
-  /* YOUR CHRISTMAS BACKGROUND */
-  background-color: #17291f;
-  background-image:
-    linear-gradient(
-      rgba(15, 31, 23, .38),
-      rgba(15, 31, 23, .38)
-    ),
-    url("main bg.png");
-
-  background-position: center center;
+  background-color: #101713;
+  background-image: url("main%20bg.png");
+  background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-/* SOFT TEXTURE */
-
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(
-      rgba(255,255,255,.12) .7px,
-      transparent .7px
-    );
-  background-size: 7px 7px;
-  opacity: .25;
+  display: none;
 }
-
-/* HEADER */
-
-.site-header {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 17px 7%;
-  color: var(--cream);
-  background: rgba(20, 41, 31, .88);
-  border-bottom: 1px solid var(--gold);
-  box-shadow: 0 4px 20px rgba(0,0,0,.2);
-  backdrop-filter: blur(8px);
-}
-
-.site-brand {
-  font-family: "Miss Fajardose", cursive;
-  font-size: 38px;
-  letter-spacing: 1px;
-}
-
-.music-control {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--cream);
-  background: transparent;
-  font-size: 22px;
-  cursor: pointer;
-  transition: .3s ease;
-}
-
-.music-control:hover {
-  color: var(--evergreen);
-  background: var(--gold);
-  transform: rotate(15deg);
-}
-
-/* MAIN AND PAGE LAYOUT */
 
 main {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 80vh;
-  padding: 45px 18px 100px;
+  background: transparent;
 }
 
-.page {
-  display: none;
-  width: min(850px, 100%);
-  margin: 0 auto;
-  padding: 45px 35px;
-  text-align: center;
-  animation: pageArrival .8s ease both;
-}
-
-.page.active {
+.tree-art {
   display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 25px rgba(0,0,0,.3));
 }
 
-@keyframes pageArrival {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.christmas-tree {
+  position: relative;
+  width: min(460px, 100%);
+  margin: 0 auto;
 }
 
-.page h1 {
-  margin: 8px 0 15px;
-  color: var(--evergreen);
-  font-family: "Miss Fajardose", cursive;
-  font-size: clamp(55px, 10vw, 90px);
-  font-weight: normal;
-  line-height: 1.15;
+.ornament-board {
+  position: absolute;
+  inset: 12% 12% 12%;
+  z-index: 5;
+  pointer-events: none;
 }
 
-.page h2 {
-  color: var(--cranberry);
-  font-family: "Miss Fajardose", cursive;
-  font-size: 42px;
-  font-weight: normal;
+.ornament {
+  pointer-events: auto;
 }
 
-.page p {
-  line-height: 1.8;
-}
-
-.eyebrow {
-  margin: 0 0 15px;
-  color: var(--cranberry);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  line-height: 1.8;
-}
-
-.intro-text {
-  max-width: 570px;
-  margin: 12px auto 25px;
-}
-
-.page-decoration {
-  margin-bottom: 20px;
-  color: var(--gold);
-  font-size: 25px;
-  letter-spacing: 10px;
-}
-
-.recipient-heading {
-  margin: 20px 0 30px;
-}
-
-.recipient-heading span,
-.recipient-name {
-  color: var(--cranberry);
-}
-
-/* ENVELOPE SCENE */
+/* ===== MODERN CHRISTMAS ENVELOPE ===== */
 
 .post-office-scene {
-  display: flex;
-  justify-content: center;
-  padding: 35px 0 15px;
-  perspective: 1000px;
+  padding: 55px 0 25px;
 }
 
 .envelope-scene {
-  width: min(340px, 85vw);
-  height: 225px;
-  perspective: 1000px;
+  width: min(390px, 90vw);
+  height: 270px;
 }
 
 .envelope {
-  position: relative;
   width: 100%;
-  height: 190px;
-  margin-top: 25px;
-  transform-style: preserve-3d;
-  filter: drop-shadow(0 15px 13px rgba(0,0,0,.25));
+  height: 220px;
+  margin-top: 20px;
+  filter: drop-shadow(0 22px 25px rgba(0,0,0,.35));
 }
 
 .envelope-back {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #d7b995;
-  border: 2px solid #a77b52;
-  border-radius: 4px;
+  background: #a72d3b;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 8px;
 }
 
 .envelope-front {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: #ead4b5;
-  clip-path: polygon(
-    0 0,
-    50% 58%,
-    100% 0,
-    100% 100%,
-    0 100%
-  );
-  border-radius: 4px;
-}
-
-.envelope-front::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(139,78,47,.35);
+  background: linear-gradient(145deg, #b73545, #7e1928);
+  border-radius: 8px;
 }
 
 .envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  width: 100%;
-  height: 110px;
-  background: #c9a77e;
+  height: 125px;
+  background: linear-gradient(145deg, #d14b57, #922536);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transition: transform .9s ease;
-  backface-visibility: hidden;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,.15));
 }
 
 .envelope-letter {
-  position: absolute;
-  z-index: 2;
   top: 12px;
-  left: 8%;
-  width: 84%;
-  height: 165px;
-  padding: 25px 12px;
-  background: var(--cream);
-  border: 1px solid #d6b88d;
-  transition: transform 1s ease .35s;
+  left: 7%;
+  width: 86%;
+  height: 190px;
+  padding: 30px 15px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #fffdf8, #f3eee5);
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
 }
 
 .envelope-letter p {
-  margin: 10px 0;
-  color: var(--cranberry);
   font-family: "Miss Fajardose", cursive;
-  font-size: 32px;
-}
-
-.envelope-letter strong {
-  color: var(--evergreen);
-  font-size: 12px;
+  font-size: 38px;
 }
 
 .wax-seal {
-  position: absolute;
-  z-index: 5;
-  top: 78px;
-  left: 50%;
-  width: 52px;
-  height: 52px;
-  transform: translateX(-50%);
-  border: 3px solid #a94b4b;
-  border-radius: 50%;
-  color: #f5d9ae;
-  background: var(--cranberry);
-  box-shadow: 0 3px 8px rgba(0,0,0,.2);
-  font-size: 22px;
-  cursor: pointer;
-  transition: .3s ease;
+  top: 90px;
+  width: 58px;
+  height: 58px;
+  border: 3px solid #e8a5a5;
+  color: #ffe8c8;
+  background: radial-gradient(circle at 35% 30%, #c64b59, #771526);
+  box-shadow:
+    0 4px 12px rgba(0,0,0,.3),
+    inset 0 2px 5px rgba(255,255,255,.2);
+  transition: transform .25s ease, opacity .3s ease;
 }
 
-.wax-seal:hover {
-  transform: translateX(-50%) scale(1.12) rotate(12deg);
+.wax-seal:active {
+  transform: translateX(-50%) scale(.8);
 }
 
 .envelope.opened .envelope-flap {
@@ -316,623 +119,107 @@ main {
 }
 
 .envelope.opened .envelope-letter {
-  transform: translateY(-115px);
-  z-index: 5;
-}
-
-.envelope.opened .wax-seal {
-  opacity: 0;
-  pointer-events: none;
+  transform: translateY(-155px);
+  z-index: 6;
 }
 
 .envelope-hint {
-  color: var(--cream);
-  font-size: 12px;
-  font-style: italic;
-}
-
-/* BUTTONS */
-
-.primary-button {
-  display: inline-block;
-  margin: 20px 7px 5px;
-  padding: 13px 24px;
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  color: var(--cream);
-  background: var(--evergreen);
-  font-family: Georgia, serif;
-  font-size: 12px;
+  color: #fff6e8;
   letter-spacing: 1px;
-  cursor: pointer;
-  transition: .3s ease;
 }
 
-.primary-button:hover {
-  color: var(--evergreen);
-  background: var(--gold);
-  transform: translateY(-3px);
-  box-shadow: 0 7px 15px rgba(31,59,46,.2);
-}
+/* ===== GLOWING CHRISTMAS LIGHTS ===== */
 
-/* LETTER PAPER */
-
-.letter-paper {
+.site-header {
   position: relative;
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 45px 55px;
-  text-align: left;
-  background:
-    radial-gradient(
-      ellipse at top left,
-      rgba(255,255,255,.7),
-      transparent 50%
-    ),
-    #f5e8d3;
-  border: 1px solid #c9a66b;
-  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  overflow: visible;
+  border-bottom: 1px solid rgba(230,195,125,.65);
 }
 
-.letter-paper::before {
+.site-header::after {
   content: "";
   position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(139,78,47,.25);
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 8px;
+  background:
+    radial-gradient(circle, #ffe6a0 0 3px, transparent 4px)
+    0 0 / 42px 8px repeat-x;
+  filter: drop-shadow(0 0 6px #ffd77c);
+  animation: lightTwinkle 2s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-.letter-paper h1 {
-  font-size: 65px;
-  text-align: center;
+@keyframes lightTwinkle {
+  from {
+    opacity: .5;
+    filter: drop-shadow(0 0 3px #ffd77c);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px #ffd77c);
+  }
 }
 
-.letter-content {
-  position: relative;
-  z-index: 1;
+/* Warm festive light accents */
+
+.page-decoration {
+  text-shadow: 0 0 12px rgba(255,218,145,.7);
+  animation: decorationGlow 3s ease-in-out infinite alternate;
 }
 
-.letter-content p {
-  margin: 17px 0;
-  line-height: 2;
+@keyframes decorationGlow {
+  from {
+    opacity: .65;
+    text-shadow: 0 0 5px rgba(255,218,145,.3);
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(255,218,145,.9);
+  }
 }
 
-.letter-content h2 {
-  text-align: right;
-}
-
-.letter-decoration {
-  color: var(--gold);
-  text-align: center;
-  font-size: 30px;
-}
-
-/* GIFT */
-
-.gift-display {
-  display: flex;
-  justify-content: center;
-  padding: 30px 0;
-}
-
-.christmas-gift {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 190px;
-  height: 190px;
-  border: 2px solid var(--gold);
-  border-radius: 8px;
-  color: white;
-  background: linear-gradient(145deg,#9a3540,#681b27);
-  box-shadow: 0 15px 25px rgba(0,0,0,.25);
-  cursor: pointer;
-  transition: transform .4s ease;
-}
-
-.christmas-gift:hover {
-  transform: translateY(-8px) rotate(-3deg);
-}
-
-.gift-symbol {
-  font-size: 75px;
-  animation: giftWiggle 2s infinite ease-in-out;
-}
-
-.gift-ribbon {
-  position: absolute;
-  top: 12px;
-  color: #f4d89d;
-  font-size: 25px;
-}
-
-.christmas-gift small {
-  margin-top: 5px;
-  color: #f8e7c8;
-  letter-spacing: 2px;
-  font-style: italic;
-}
-
-@keyframes giftWiggle {
-  0%,100% { transform: rotate(0); }
-  25% { transform: rotate(-5deg); }
-  75% { transform: rotate(5deg); }
-}
-
-.gift-video {
-  max-width: 650px;
-  margin: 25px auto;
-  animation: pageArrival .8s ease;
-}
-
-.video-paper {
-  padding: 25px;
-  background: var(--cream);
-  border: 5px double var(--gold);
-  box-shadow: 0 12px 30px rgba(0,0,0,.2);
-}
-
-.video-paper video {
-  display: block;
-  width: 100%;
-  max-height: 420px;
-  margin: 20px auto;
-  background: #171717;
-}
-
-/* MEMORY HALL */
-
-.memory-board {
-  margin: 30px auto;
-  padding: 25px;
-  background: #d9c8a8;
-  border: 10px solid #70462f;
-  box-shadow:
-    inset 0 0 0 3px #c9a66b,
-    0 12px 25px rgba(0,0,0,.25);
-}
-
-.board-heading {
-  padding: 10px;
-  color: var(--cream);
-  background: var(--evergreen);
-}
-
-.board-heading h2 {
-  margin: 0;
-  color: var(--cream);
-}
-
-.board-heading p {
-  margin: 5px;
-  font-size: 12px;
-}
-
-.memory-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 20px;
-  padding: 25px 5px;
-}
-
-.memory-empty {
-  grid-column: 1 / -1;
-  padding: 30px 10px;
-  color: #6c5038;
-}
-
-.memory-empty span {
-  font-size: 35px;
-}
-
-.memory-item {
-  padding: 9px 9px 15px;
-  background: #fff8ed;
-  box-shadow: 2px 5px 12px rgba(0,0,0,.18);
-  transform: rotate(-2deg);
-  transition: transform .3s ease;
-}
-
-.memory-item:nth-child(even) {
-  transform: rotate(2deg);
-}
-
-.memory-item:hover {
-  transform: rotate(0) scale(1.04);
-}
-
-.memory-item img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-.memory-item p {
-  margin: 8px 0 0;
-  font-family: "Miss Fajardose", cursive;
-  font-size: 28px;
-}
+/* Modern translucent cards */
 
 .upload-card,
 .wish-card {
-  max-width: 540px;
-  margin: 30px auto;
-  padding: 25px;
-  background: rgba(255,248,237,.94);
-  border: 1px solid var(--gold);
-  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  background: rgba(255,248,237,.96);
+  border: 1px solid rgba(230,195,125,.8);
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
 }
 
-.upload-card h2,
-.wish-card h2 {
-  margin: 5px 0 10px;
-}
-
-.upload-card label {
-  display: block;
-  margin: 15px 0 8px;
-  color: var(--evergreen);
-  font-size: 12px;
-}
-
-/* INPUTS */
-
-input[type="text"],
-input[type="file"],
-textarea {
-  display: block;
-  width: 100%;
-  margin: 12px auto;
-  padding: 13px;
-  border: 1px solid #c7ad8b;
-  border-radius: 2px;
-  color: var(--ink);
-  background: #fffaf2;
-  font-family: Georgia,serif;
-  font-size: 13px;
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-input:focus,
-textarea:focus {
-  outline: 2px solid rgba(201,166,107,.45);
-  border-color: var(--gold);
-}
-
-/* CHRISTMAS WISH TREE */
-
-.wish-tree-scene {
-  position: relative;
-  width: min(520px,95%);
-  margin: 35px auto 15px;
-  padding-top: 25px;
-}
-
-.tree-star {
-  position: relative;
-  z-index: 3;
-  color: #d1a94f;
-  font-size: 43px;
-  text-shadow: 0 0 15px rgba(255,210,105,.7);
-  animation: starGlow 2s infinite alternate;
-}
-
-@keyframes starGlow {
-  from {
-    transform: scale(1);
-    opacity: .8;
-  }
-  to {
-    transform: scale(1.15);
-    opacity: 1;
-  }
-}
-
-/* YOUR CHRISTMAS TREE IMAGE */
-
-.christmas-tree {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  margin: 0 auto;
-}
-
-.tree-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 15px rgba(0,0,0,.25));
-}
-
-/* WISH ORNAMENTS */
-
-.ornament-board {
-  position: absolute;
-  inset: 12% 12% 12%;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.ornament {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  padding: 3px;
-  border: 2px solid #e8c47d;
-  border-radius: 50%;
-  color: #fff4db;
-  background: var(--cranberry);
-  box-shadow: 0 3px 8px rgba(0,0,0,.25);
-  font-family: Georgia,serif;
-  font-size: 10px;
-  cursor: pointer;
-  pointer-events: auto;
-  transition: transform .3s ease;
-}
-
-.ornament:nth-child(3n) {
-  background: #c49a50;
-  color: #49351f;
-}
-
-.ornament:nth-child(3n + 1) {
-  background: #a94c3e;
-}
-
-.ornament:hover {
-  z-index: 4;
-  transform: scale(1.2);
-}
-
-.tree-caption {
-  color: var(--cream);
-  font-size: 12px;
-  font-style: italic;
-}
-
-.wish-popup {
-  position: relative;
-  max-width: 450px;
-  margin: 25px auto;
-  padding: 30px;
-  background: var(--cream);
-  border: 2px solid var(--gold);
-  box-shadow: 0 12px 25px rgba(0,0,0,.2);
-  animation: pageArrival .4s ease;
-}
-
-.wish-popup h2 {
-  margin: 10px 0;
-}
-
-.popup-close {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  border: none;
-  color: var(--cranberry);
-  background: transparent;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.tree-footer {
-  max-width: 570px;
-  margin: 25px auto;
-  color: var(--cream);
-  font-style: italic;
-}
-
-/* THE CRAWFORDS FAMILY FRAME */
-
-.crawfords-frame {
-  position: relative;
-  width: min(440px,90%);
-  margin: 35px auto;
-  padding: 25px 22px;
-  background: #e8d5b6;
-  border: 8px ridge #a47a42;
-  box-shadow:
-    0 0 0 5px #f5e8d3,
-    0 0 0 8px #8b4e2f,
-    0 15px 35px rgba(0,0,0,.3);
-}
-
-.family-photo-frame {
-  padding: 8px;
-  background: var(--cream);
-  border: 1px solid #b58a51;
-}
-
-.family-photo {
-  display: block;
-  width: 100%;
-  max-height: 480px;
-  object-fit: contain;
-}
-
-.frame-caption {
-  margin-top: 15px;
-  color: var(--evergreen);
-  font-size: 11px;
-  letter-spacing: 5px;
-}
-
-.frame-holly {
-  color: var(--cranberry);
-  font-size: 25px;
-  letter-spacing: 7px;
-}
-
-.top-holly {
-  margin-bottom: 12px;
-}
-
-.bottom-holly {
-  margin-top: 12px;
-}
-
-.closing-letter {
-  max-width: 580px;
-  margin: 30px auto;
-  padding: 15px;
-  color: var(--cream);
-  text-shadow: 0 2px 5px rgba(0,0,0,.45);
-}
-
-.closing-letter h2 {
-  margin: 25px 0 5px;
-  color: #f2d5a0;
-}
-
-.final-greeting {
-  color: #f2d5a0;
-  font-family: "Miss Fajardose", cursive;
-  font-size: 43px;
-}
-
-/* PAGE NAVIGATION */
-
-.page-navigation {
-  position: fixed;
-  z-index: 10;
-  bottom: 20px;
-  left: 50%;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 18px;
-  transform: translateX(-50%);
-  border: 1px solid rgba(201,166,107,.7);
+.primary-button {
   border-radius: 30px;
-  background: rgba(255,248,237,.92);
-  box-shadow: 0 5px 20px rgba(0,0,0,.2);
-  backdrop-filter: blur(8px);
+  padding: 14px 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.18);
 }
 
-.page-dot {
-  display: block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c9b99f;
-  cursor: pointer;
-  transition: .3s ease;
+.primary-button:hover {
+  box-shadow: 0 0 20px rgba(235,195,119,.35);
 }
 
-.page-dot.active-dot {
-  width: 22px;
-  border-radius: 10px;
-  background: var(--cranberry);
+/* Keep the background readable */
+
+.page > .eyebrow,
+.page > .intro-text {
+  color: #fff8ed;
+  text-shadow: 0 2px 8px rgba(0,0,0,.65);
 }
 
-/* SNOWFALL */
-
-#snowfall {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  overflow: hidden;
-  pointer-events: none;
+.page > h1 {
+  color: #fff4dc;
+  text-shadow: 0 3px 15px rgba(0,0,0,.4);
 }
-
-.snowflake {
-  position: absolute;
-  top: -20px;
-  color: rgba(255,255,255,.85);
-  font-size: 12px;
-  text-shadow: 0 0 5px rgba(255,255,255,.8);
-  animation: snowFall linear infinite;
-}
-
-@keyframes snowFall {
-  0% {
-    transform: translate3d(0,-10px,0) rotate(0);
-    opacity: 0;
-  }
-
-  10% {
-    opacity: .9;
-  }
-
-  90% {
-    opacity: .8;
-  }
-
-  100% {
-    transform: translate3d(35px,105vh,0) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 600px) {
-
-  .site-header {
-    padding: 13px 5%;
-  }
-
-  .site-brand {
-    font-size: 29px;
-  }
-
-  main {
-    padding: 20px 10px 85px;
-  }
-
-  .page {
-    padding: 35px 12px;
-  }
-
-  .page h1 {
-    font-size: 62px;
-  }
-
-  .letter-paper {
-    padding: 30px 22px;
-  }
-
-  .letter-paper h1 {
-    font-size: 52px;
-  }
-
-  .memory-board {
-    padding: 12px;
-    border-width: 7px;
-  }
-
-  .ornament {
-    width: 36px;
-    height: 36px;
-    font-size: 9px;
-  }
-
-  .page-navigation {
-    bottom: 12px;
-  }
-
-  .crawfords-frame {
-    width: 88%;
-  }
-}
-
-/* MOBILE BACKGROUND FIX */
-
-@media (max-width: 768px) {
   body {
     background-attachment: scroll;
     background-position: center top;
+  }
+
+  .envelope-scene {
+    width: 88vw;
   }
 }
