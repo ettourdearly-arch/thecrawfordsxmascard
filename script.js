@@ -1,13 +1,10 @@
 
 /* =========================================
-   A CHRISTMAS TO REMEMBER
-   The Crawfords — Christmas Website
+   THE CRAWFORDS — A CHRISTMAS TO REMEMBER
+   Complete JavaScript
 ========================================= */
 
-
-/* =========================================
-   01 — ELEMENT REFERENCES
-========================================= */
+/* ELEMENTS */
 
 const envelope = document.getElementById("envelope");
 const waxSeal = document.getElementById("waxSeal");
@@ -17,61 +14,32 @@ const readLetterButton = document.getElementById("readLetterButton");
 const backgroundMusic = document.getElementById("backgroundMusic");
 const giftSound = document.getElementById("giftSound");
 const flipSound = document.getElementById("flipSound");
-
 const musicToggle = document.getElementById("musicToggle");
 
 const christmasGift = document.getElementById("christmasGift");
 const giftVideo = document.getElementById("giftVideo");
-const giftHint = document.getElementById("giftHint");
 
 const memoryBoard = document.getElementById("memoryBoard");
-const photoName = document.getElementById("photoName");
 const photoUpload = document.getElementById("photoUpload");
+const photoName = document.getElementById("photoName");
 
+const ornamentBoard = document.getElementById("ornamentBoard");
 const wishName = document.getElementById("wishName");
 const wishInput = document.getElementById("wish");
-const ornamentBoard = document.getElementById("ornamentBoard");
 const wishCount = document.getElementById("wishCount");
 
 const wishPopup = document.getElementById("wishPopup");
 const popupName = document.getElementById("popupName");
 const popupMessage = document.getElementById("popupMessage");
 
-const snowfall = document.getElementById("snowfall");
-
-
-/* =========================================
-   02 — GENERAL SETTINGS
-========================================= */
-
 let currentPage = 1;
 let musicPlaying = false;
 let envelopeOpened = false;
 let giftOpened = false;
 
-const STORAGE_KEYS = {
-  memories: "crawfords_christmas_memories",
-  wishes: "crawfords_christmas_wishes"
-};
-
 
 /* =========================================
-   03 — SOUND EFFECTS
-========================================= */
-
-function playSound(audioElement) {
-  if (!audioElement) return;
-
-  audioElement.currentTime = 0;
-
-  audioElement.play().catch(() => {
-    console.log("Sound playback requires user interaction.");
-  });
-}
-
-
-/* =========================================
-   04 — BACKGROUND MUSIC
+   MUSIC
 ========================================= */
 
 function toggleMusic() {
@@ -80,147 +48,157 @@ function toggleMusic() {
   if (musicPlaying) {
     backgroundMusic.pause();
     musicPlaying = false;
-
-    if (musicToggle) {
-      musicToggle.innerHTML = "♫ <span>Music off</span>";
-    }
-
-  } else {
-    backgroundMusic.volume = 0.35;
-
-    backgroundMusic.play()
-      .then(() => {
-        musicPlaying = true;
-
-        if (musicToggle) {
-          musicToggle.innerHTML = "♫ <span>Music on</span>";
-        }
-      })
-      .catch(error => {
-        console.log("Music could not be played:", error);
-      });
+    updateMusicButton();
+    return;
   }
+
+  backgroundMusic.volume = 0.35;
+
+  backgroundMusic.play()
+    .then(() => {
+      musicPlaying = true;
+      updateMusicButton();
+    })
+    .catch(error => {
+      console.log("Music playback error:", error);
+    });
+}
+
+function updateMusicButton() {
+  if (!musicToggle) return;
+
+  musicToggle.innerHTML = musicPlaying
+    ? "♫ <span>Music on</span>"
+    : "♫ <span>Music off</span>";
+}
+
+function startBackgroundMusic() {
+  if (!backgroundMusic || musicPlaying) return;
+
+  backgroundMusic.volume = 0.35;
+
+  backgroundMusic.play()
+    .then(() => {
+      musicPlaying = true;
+      updateMusicButton();
+    })
+    .catch(error => {
+      console.log("Background music could not start:", error);
+    });
+}
+
+function playSound(audioElement) {
+  if (!audioElement) return;
+
+  audioElement.currentTime = 0;
+
+  audioElement.play().catch(error => {
+    console.log("Sound effect unavailable:", error);
+  });
 }
 
 
 /* =========================================
-   05 — OPEN CHRISTMAS ENVELOPE
+   PAGE 1 — CHRISTMAS POST OFFICE
 ========================================= */
 
 function openLetter() {
-
   if (envelopeOpened || !envelope) return;
 
   envelopeOpened = true;
 
+  // Music starts from the visitor's wax-seal click.
+  startBackgroundMusic();
+
+  // Envelope opening sound.
   playSound(flipSound);
 
-  // Step 1: Wax seal disappears
+  // Wax seal disappears.
   envelope.classList.add("seal-pressed");
 
   if (envelopeHint) {
-    envelopeHint.textContent = "unsealing a little christmas magic...";
+    envelopeHint.textContent =
+      "unsealing a little christmas magic...";
   }
 
-  // Step 2: Open envelope flap
+  // Open envelope flap.
   setTimeout(() => {
     envelope.classList.add("opened");
   }, 450);
 
-  // Step 3: Reveal the letter button
+  // Reveal the letter button.
   setTimeout(() => {
-
     if (envelopeHint) {
-      envelopeHint.textContent = "a little letter, just for you ♡";
+      envelopeHint.textContent =
+        "a little letter, just for you ♡";
     }
 
     if (readLetterButton) {
       readLetterButton.hidden = false;
     }
-
   }, 1800);
-
 }
 
 
 /* =========================================
-   06 — PAGE NAVIGATION
+   PAGE NAVIGATION
 ========================================= */
 
 function nextPage(pageNumber) {
+  const targetPage = document.getElementById(
+    `page${pageNumber}`
+  );
 
-  const targetPage = Number(pageNumber);
+  if (!targetPage) return;
 
-  if (targetPage < 1 || targetPage > 6) return;
-
-  const pages = document.querySelectorAll(".page");
-  const dots = document.querySelectorAll(".page-dot");
-
-  pages.forEach(page => {
+  document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
-  dots.forEach(dot => {
-    dot.classList.remove("active");
-  });
+  targetPage.classList.add("active");
 
-  const selectedPage = document.getElementById(
-    `page${targetPage}`
-  );
+  currentPage = pageNumber;
 
-  const selectedDot = document.querySelector(
-    `.page-dot[data-page="${targetPage}"]`
-  );
+  updateNavigation();
 
-  if (selectedPage) {
-    selectedPage.classList.add("active");
+  if (pageNumber !== 1) {
+    playSound(flipSound);
   }
-
-  if (selectedDot) {
-    selectedDot.classList.add("active");
-  }
-
-  currentPage = targetPage;
-
-  playSound(flipSound);
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-
 }
 
+function updateNavigation() {
+  document.querySelectorAll(".nav-dot").forEach(dot => {
+    const pageNumber = Number(dot.dataset.page);
 
-/* =========================================
-   07 — PAGE DOT CLICK EVENTS
-========================================= */
+    dot.classList.toggle(
+      "active",
+      pageNumber === currentPage
+    );
+  });
+}
 
 function initializeNavigation() {
-
-  const dots = document.querySelectorAll(".page-dot");
-
-  dots.forEach(dot => {
-
+  document.querySelectorAll(".nav-dot").forEach(dot => {
     dot.addEventListener("click", () => {
-
-      const pageNumber = dot.dataset.page;
-
+      const pageNumber = Number(dot.dataset.page);
       nextPage(pageNumber);
-
     });
-
   });
 
+  updateNavigation();
 }
 
 
 /* =========================================
-   08 — OPEN CHRISTMAS GIFT
+   PAGE 3 — LITTLE GIFT SHOP
 ========================================= */
 
 function openGift() {
-
   if (giftOpened || !christmasGift) return;
 
   giftOpened = true;
@@ -229,18 +207,10 @@ function openGift() {
 
   christmasGift.classList.add("gift-opening");
 
-  if (giftHint) {
-    giftHint.textContent = "unwrap, unwrap... something lovely awaits!";
-  }
-
-  // Reveal video after the gift animation.
-  // Video will NOT autoplay.
-
   setTimeout(() => {
+    christmasGift.hidden = true;
 
-    if (christmasGift) {
-      christmasGift.hidden = true;
-    }
+    const giftHint = document.getElementById("giftHint");
 
     if (giftHint) {
       giftHint.hidden = true;
@@ -248,333 +218,234 @@ function openGift() {
 
     if (giftVideo) {
       giftVideo.hidden = false;
+
+      // Do not autoplay the video.
+      const video = giftVideo.querySelector("video");
+
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
     }
-
   }, 900);
-
 }
 
 
 /* =========================================
-   09 — MEMORY HALL STORAGE
+   PAGE 4 — CHRISTMAS MEMORY HALL
+   Local browser storage
 ========================================= */
 
 function getMemories() {
-
   try {
     return JSON.parse(
-      localStorage.getItem(STORAGE_KEYS.memories)
+      localStorage.getItem("crawfordChristmasMemories")
     ) || [];
-
   } catch (error) {
-    console.error("Could not load memories:", error);
     return [];
   }
-
 }
 
-
 function saveMemories(memories) {
-
   try {
     localStorage.setItem(
-      STORAGE_KEYS.memories,
+      "crawfordChristmasMemories",
       JSON.stringify(memories)
     );
 
     return true;
-
   } catch (error) {
-    console.error("Could not save memories:", error);
-
-    alert("Storage is full. Try uploading a smaller photograph.");
+    alert(
+      "Your memory could not be saved. The browser storage may be full."
+    );
 
     return false;
   }
-
 }
 
-
-/* =========================================
-   10 — DISPLAY MEMORY PHOTOS
-========================================= */
-
 function renderMemories() {
-
   if (!memoryBoard) return;
-
-  const memories = getMemories();
 
   memoryBoard.innerHTML = "";
 
-  if (memories.length === 0) {
-
-    const emptyState = document.createElement("div");
-
-    emptyState.className = "memory-empty";
-
-    const symbol = document.createElement("span");
-    symbol.textContent = "✧";
-
-    const message = document.createElement("p");
-    message.textContent = "Our little memory wall awaits...";
-
-    emptyState.append(symbol, message);
-
-    memoryBoard.appendChild(emptyState);
-
-    return;
-  }
-
+  const memories = getMemories();
 
   memories.forEach(memory => {
-
     const card = document.createElement("div");
     card.className = "memory-card";
 
     const image = document.createElement("img");
-
     image.src = memory.image;
-    image.alt = `Christmas memory from ${memory.name}`;
+    image.alt = memory.name || "Christmas memory";
 
-    const name = document.createElement("p");
-    name.textContent = memory.name;
+    const caption = document.createElement("p");
+    caption.textContent = memory.name || "A Christmas memory ♡";
 
-    card.append(image, name);
+    card.appendChild(image);
+    card.appendChild(caption);
 
     memoryBoard.appendChild(card);
-
   });
-
 }
 
-
-/* =========================================
-   11 — UPLOAD MEMORY PHOTO
-========================================= */
-
 function uploadMemory() {
+  if (!photoUpload || !photoUpload.files.length) {
+    alert("Please choose a Christmas photo first!");
+    return;
+  }
 
-  if (!photoUpload || !photoName) return;
-
-  const name = photoName.value.trim();
   const file = photoUpload.files[0];
 
-  if (!name) {
-    alert("Please write your name first. ♡");
-    photoName.focus();
-    return;
-  }
-
-  if (!file) {
-    alert("Please choose a Christmas photograph.");
-    photoUpload.focus();
-    return;
-  }
-
   if (!file.type.startsWith("image/")) {
-    alert("Please select a valid image file.");
+    alert("Please upload an image file.");
     return;
   }
 
-  const maxSize = 2 * 1024 * 1024;
-
-  if (file.size > maxSize) {
+  if (file.size > 2 * 1024 * 1024) {
     alert("Please choose a photo smaller than 2 MB.");
     return;
   }
 
-
   const reader = new FileReader();
 
-  reader.onload = function(event) {
-
+  reader.onload = event => {
     const memories = getMemories();
 
     memories.push({
-      name: name,
+      name: photoName?.value.trim() || "A Christmas memory ♡",
       image: event.target.result,
       date: new Date().toISOString()
     });
 
     if (saveMemories(memories)) {
-
       renderMemories();
 
-      photoName.value = "";
       photoUpload.value = "";
 
+      if (photoName) {
+        photoName.value = "";
+      }
+
       alert("Your little Christmas memory has been added! ♡");
-
     }
-
   };
 
-  reader.onerror = function() {
+  reader.onerror = () => {
     alert("Something went wrong while reading your photo.");
   };
 
   reader.readAsDataURL(file);
-
 }
 
 
 /* =========================================
-   12 — WISH TREE STORAGE
+   PAGE 5 — CHRISTMAS WISH TREE
 ========================================= */
 
 function getWishes() {
-
   try {
     return JSON.parse(
-      localStorage.getItem(STORAGE_KEYS.wishes)
+      localStorage.getItem("crawfordChristmasWishes")
     ) || [];
-
   } catch (error) {
-    console.error("Could not load wishes:", error);
     return [];
   }
-
 }
 
-
 function saveWishes(wishes) {
-
   try {
-
     localStorage.setItem(
-      STORAGE_KEYS.wishes,
+      "crawfordChristmasWishes",
       JSON.stringify(wishes)
     );
 
     return true;
-
   } catch (error) {
-
-    console.error("Could not save wishes:", error);
-
-    alert("Could not save your wish. Please try again.");
-
+    alert("Your wish could not be saved.");
     return false;
-
   }
-
 }
 
 
-/* =========================================
-   13 — ORNAMENT POSITIONS
-========================================= */
+/* Ornament positions on the tree */
 
 const ornamentPositions = [
-  { left: 46, top: 8 },
-  { left: 25, top: 20 },
-  { left: 68, top: 21 },
-  { left: 40, top: 32 },
-  { left: 17, top: 39 },
-  { left: 75, top: 40 },
-  { left: 55, top: 48 },
-  { left: 30, top: 55 },
-  { left: 65, top: 62 },
-  { left: 43, top: 70 },
-  { left: 20, top: 75 },
-  { left: 77, top: 78 },
-  { left: 50, top: 85 },
-  { left: 35, top: 42 },
-  { left: 60, top: 28 }
+  { top: "14%", left: "48%" },
+  { top: "24%", left: "30%" },
+  { top: "26%", left: "65%" },
+  { top: "37%", left: "42%" },
+  { top: "39%", left: "72%" },
+  { top: "49%", left: "24%" },
+  { top: "52%", left: "57%" },
+  { top: "61%", left: "39%" },
+  { top: "65%", left: "72%" },
+  { top: "75%", left: "26%" },
+  { top: "78%", left: "55%" },
+  { top: "83%", left: "76%" }
 ];
 
 
-/* =========================================
-   14 — RENDER WISH ORNAMENTS
-========================================= */
-
 function renderWishes() {
-
   if (!ornamentBoard) return;
-
-  const wishes = getWishes();
 
   ornamentBoard.innerHTML = "";
 
-  wishes.forEach((wish, index) => {
+  const wishes = getWishes();
 
+  wishes.forEach((wish, index) => {
     const ornament = document.createElement("button");
 
     ornament.type = "button";
     ornament.className = "wish-ornament";
 
-    ornament.textContent = "✧";
+    // Show the sender's name instead of a sparkle.
+    ornament.textContent = wish.name;
 
-    ornament.setAttribute(
-      "aria-label",
-      `Read wish from ${wish.name}`
-    );
+    ornament.title = `A Christmas wish from ${wish.name}`;
 
-    const position = ornamentPositions[
-      index % ornamentPositions.length
-    ];
+    const position =
+      ornamentPositions[index % ornamentPositions.length];
 
-    // Spread ornaments over the tree when there are many wishes.
-    const cycle = Math.floor(
-      index / ornamentPositions.length
-    );
+    ornament.style.top = position.top;
+    ornament.style.left = position.left;
 
-    const left = Math.max(
-      5,
-      Math.min(90, position.left + (cycle % 3 - 1) * 5)
-    );
+    // Slightly offset ornaments after the first full set.
+    if (index >= ornamentPositions.length) {
+      const row = Math.floor(
+        index / ornamentPositions.length
+      );
 
-    const top = Math.max(
-      5,
-      Math.min(90, position.top + cycle * 4)
-    );
-
-    ornament.style.left = `${left}%`;
-    ornament.style.top = `${top}%`;
+      ornament.style.transform =
+        `translate(${row * 5}px, ${row * 5}px)`;
+    }
 
     ornament.addEventListener("click", () => {
       showWish(index);
     });
 
     ornamentBoard.appendChild(ornament);
-
   });
 
-
   if (wishCount) {
-
     wishCount.textContent =
-      `✧ ${wishes.length} ${wishes.length === 1 ? "wish" : "wishes"} on our tree`;
-
+      `${wishes.length} little wish${wishes.length === 1 ? "" : "es"} on our tree ♡`;
   }
-
 }
 
 
-/* =========================================
-   15 — SUBMIT A CHRISTMAS WISH
-========================================= */
-
 function submitWish() {
+  const name = wishName?.value.trim();
+  const message = wishInput?.value.trim();
 
-  if (!wishName || !wishInput) return;
-
-  const name = wishName.value.trim();
-  const message = wishInput.value.trim();
-
-  if (!name) {
-    alert("Tell us your name first!");
-    wishName.focus();
+  if (!name || !message) {
+    alert("Please write your name and Christmas wish first!");
     return;
   }
 
-  if (!message) {
-    alert("Your little wish is still missing!");
-    wishInput.focus();
+  if (message.length > 300) {
+    alert("Please keep your wish under 300 characters.");
     return;
   }
-
 
   const wishes = getWishes();
 
@@ -584,108 +455,83 @@ function submitWish() {
     date: new Date().toISOString()
   });
 
-
   if (saveWishes(wishes)) {
-
     renderWishes();
 
     wishName.value = "";
     wishInput.value = "";
 
-    alert("Your little wish is now hanging on our tree! ✧");
-
+    alert("Your little wish has found a home on our tree! ♡");
   }
-
 }
 
 
-/* =========================================
-   16 — SHOW WISH POPUP
-========================================= */
-
 function showWish(index) {
-
   const wishes = getWishes();
+  const wish = wishes[index];
 
-  const selectedWish = wishes[index];
-
-  if (!selectedWish) return;
+  if (!wish || !wishPopup) return;
 
   if (popupName) {
-    popupName.textContent = selectedWish.name;
+    popupName.textContent = wish.name;
   }
 
   if (popupMessage) {
-    popupMessage.textContent = selectedWish.message;
+    popupMessage.textContent = wish.message;
   }
 
-  if (wishPopup) {
-    wishPopup.hidden = false;
-  }
-
+  wishPopup.hidden = false;
 }
 
 
-/* =========================================
-   17 — CLOSE WISH POPUP
-========================================= */
-
 function closeWish() {
-
   if (wishPopup) {
     wishPopup.hidden = true;
   }
-
 }
 
 
 /* =========================================
-   18 — CHRISTMAS SNOWFALL
+   SNOWFALL
 ========================================= */
 
 function createSnowfall() {
+  const snowfall = document.getElementById("snowfall");
 
   if (!snowfall) return;
 
   snowfall.innerHTML = "";
 
-  const snowCount = 55;
+  for (let i = 0; i < 55; i++) {
+    const snowflake = document.createElement("span");
 
-  for (let i = 0; i < snowCount; i++) {
+    snowflake.className = "snowflake";
+    snowflake.textContent = "✧";
 
-    const snow = document.createElement("span");
+    snowflake.style.left = `${Math.random() * 100}%`;
 
-    snow.className = "snowflake";
+    snowflake.style.animationDuration =
+      `${7 + Math.random() * 12}s`;
 
-    snow.textContent = Math.random() > 0.5 ? "•" : "✧";
+    snowflake.style.animationDelay =
+      `${Math.random() * -15}s`;
 
-    snow.style.left = `${Math.random() * 100}%`;
+    snowflake.style.fontSize =
+      `${5 + Math.random() * 9}px`;
 
-    snow.style.fontSize =
-      `${Math.random() * 8 + 5}px`;
+    snowflake.style.opacity =
+      `${0.3 + Math.random() * 0.7}`;
 
-    snow.style.opacity =
-      `${Math.random() * 0.7 + 0.2}`;
-
-    snow.style.animationDuration =
-      `${Math.random() * 12 + 9}s`;
-
-    snow.style.animationDelay =
-      `${Math.random() * -20}s`;
-
-    snowfall.appendChild(snow);
-
+    snowfall.appendChild(snowflake);
   }
-
 }
 
 
 /* =========================================
-   19 — CHRISTMAS STRING LIGHTS
+   CHRISTMAS LIGHTS
 ========================================= */
 
 function createChristmasLights() {
-
   const header = document.querySelector(".site-header");
 
   if (!header) return;
@@ -697,79 +543,44 @@ function createChristmasLights() {
   lights.className = "christmas-lights";
 
   for (let i = 0; i < 24; i++) {
-
     const bulb = document.createElement("span");
-
-    bulb.className = "christmas-bulb";
 
     bulb.style.animationDelay =
       `${Math.random() * 2}s`;
 
     lights.appendChild(bulb);
-
   }
 
   header.appendChild(lights);
-
 }
 
 
 /* =========================================
-   20 — RECIPIENT PERSONALIZATION
-========================================= */
-
-function personalizeRecipient() {
-
-  const parameters = new URLSearchParams(
-    window.location.search
-  );
-
-  const recipient = parameters.get("to");
-
-  const recipientElement = document.getElementById("recipient");
-
-  if (recipientElement && recipient) {
-
-    recipientElement.textContent = recipient;
-
-  }
-
-}
-
-
-/* =========================================
-   21 — CLOSE POPUP ON BACKGROUND CLICK
+   WISH POPUP INTERACTION
 ========================================= */
 
 function initializePopup() {
-
   if (!wishPopup) return;
 
   wishPopup.addEventListener("click", event => {
-
     if (event.target === wishPopup) {
       closeWish();
     }
-
   });
 
   document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
       closeWish();
     }
-
   });
-
 }
 
 
 /* =========================================
-   22 — INITIALIZE WEBSITE
+   INITIALIZE WEBSITE
 ========================================= */
 
 function initializeChristmasWebsite() {
-
   initializeNavigation();
 
   createSnowfall();
@@ -780,30 +591,31 @@ function initializeChristmasWebsite() {
 
   renderWishes();
 
-  personalizeRecipient();
-
   initializePopup();
 
-  console.log(
-    "🎄 A Christmas to Remember — The Crawfords is ready!"
-  );
+  updateMusicButton();
 
+  // Ensure the gift video never starts automatically.
+  if (giftVideo) {
+    const video = giftVideo.querySelector("video");
+
+    if (video) {
+      video.autoplay = false;
+      video.pause();
+    }
+  }
 }
 
 
 /* =========================================
-   23 — START
+   START
 ========================================= */
 
 if (document.readyState === "loading") {
-
   document.addEventListener(
     "DOMContentLoaded",
     initializeChristmasWebsite
   );
-
 } else {
-
   initializeChristmasWebsite();
-
 }
