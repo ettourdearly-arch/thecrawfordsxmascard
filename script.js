@@ -1,15 +1,16 @@
 
-/* =========================================
-   THE CRAWFORDS — CHRISTMAS WEBSITE
-   Main JavaScript
-========================================= */
+/* ==================================================
+   A CHRISTMAS TO REMEMBER
+   THE CRAWFORDS — MAIN JAVASCRIPT
+================================================== */
 
 
-/* =========================================
-   1. SUPABASE CONFIGURATION
-========================================= */
+/* ==================================================
+   01. SUPABASE CONFIGURATION
+================================================== */
 
-const SUPABASE_URL = "https://dbeatwqtncwskwifbdza.supabase.co";
+const SUPABASE_URL =
+  "https://dbeatwqtncwskwifbdza.supabase.co";
 
 const SUPABASE_ANON_KEY =
   "sb_publishable_u76UhF-8DNMQjSGep75Jw_mtbkc2GP";
@@ -20,25 +21,32 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
-/* =========================================
-   2. GENERAL ELEMENTS
-========================================= */
+/* ==================================================
+   02. GENERAL ELEMENTS
+================================================== */
 
 const pages = document.querySelectorAll(".page");
 const navigationDots = document.querySelectorAll(".nav-dot");
 
-const backgroundMusic = document.getElementById("backgroundMusic");
-const flipSound = document.getElementById("flipSound");
-const giftSound = document.getElementById("giftSound");
-const musicToggle = document.getElementById("musicToggle");
+const backgroundMusic =
+  document.getElementById("backgroundMusic");
+
+const flipSound =
+  document.getElementById("flipSound");
+
+const giftSound =
+  document.getElementById("giftSound");
+
+const musicToggle =
+  document.getElementById("musicToggle");
 
 let currentPage = 1;
 let musicStarted = false;
 
 
-/* =========================================
-   3. SOUND FUNCTIONS
-========================================= */
+/* ==================================================
+   03. AUDIO FUNCTIONS
+================================================== */
 
 function playSound(audio) {
   if (!audio) return;
@@ -46,7 +54,7 @@ function playSound(audio) {
   audio.currentTime = 0;
 
   audio.play().catch((error) => {
-    console.log("Audio playback was prevented:", error);
+    console.log("Audio playback unavailable:", error);
   });
 }
 
@@ -58,26 +66,26 @@ async function startBackgroundMusic() {
     await backgroundMusic.play();
 
     musicStarted = true;
-
     musicToggle.textContent = "♫ Music On";
+
   } catch (error) {
-    console.log("Music playback was prevented:", error);
+    console.log("Background music could not start:", error);
   }
 }
 
 
 musicToggle.addEventListener("click", async () => {
-  if (!backgroundMusic) return;
-
   if (backgroundMusic.paused) {
     try {
       await backgroundMusic.play();
 
       musicStarted = true;
       musicToggle.textContent = "♫ Music On";
+
     } catch (error) {
-      console.log("Unable to play music:", error);
+      console.log("Music playback unavailable:", error);
     }
+
   } else {
     backgroundMusic.pause();
     musicToggle.textContent = "♫ Music Off";
@@ -85,23 +93,31 @@ musicToggle.addEventListener("click", async () => {
 });
 
 
-/* =========================================
-   4. PAGE NAVIGATION
-========================================= */
+/* ==================================================
+   04. PAGE NAVIGATION
+================================================== */
 
 function showPage(pageNumber) {
-  if (pageNumber < 1 || pageNumber > pages.length) return;
+  if (pageNumber < 1 || pageNumber > pages.length) {
+    return;
+  }
 
   currentPage = pageNumber;
 
   pages.forEach((page, index) => {
-    page.classList.toggle("active", index === pageNumber - 1);
+    page.classList.toggle(
+      "active",
+      index === pageNumber - 1
+    );
   });
 
   navigationDots.forEach((dot) => {
-    const dotPage = Number(dot.dataset.page);
+    const targetPage = Number(dot.dataset.page);
 
-    dot.classList.toggle("active", dotPage === pageNumber);
+    dot.classList.toggle(
+      "active",
+      targetPage === pageNumber
+    );
   });
 
   window.scrollTo({
@@ -109,7 +125,7 @@ function showPage(pageNumber) {
     behavior: "smooth"
   });
 
-  if (pageNumber === 2 && !letterStarted) {
+  if (pageNumber === 2) {
     startLetterTyping();
   }
 
@@ -127,7 +143,8 @@ navigationDots.forEach((dot) => {
   dot.addEventListener("click", () => {
     const targetPage = Number(dot.dataset.page);
 
-    if (targetPage <= currentPage) {
+    // Allow visitors to revisit previous pages only.
+    if (targetPage < currentPage) {
       playSound(flipSound);
       showPage(targetPage);
     }
@@ -135,13 +152,18 @@ navigationDots.forEach((dot) => {
 });
 
 
-/* =========================================
-   5. PAGE 1 — CHRISTMAS ENVELOPE
-========================================= */
+/* ==================================================
+   05. PAGE 1 — CHRISTMAS ENVELOPE
+================================================== */
 
-const envelope = document.getElementById("envelope");
-const waxSeal = document.getElementById("waxSeal");
-const readLetterBtn = document.getElementById("readLetterBtn");
+const envelope =
+  document.getElementById("envelope");
+
+const waxSeal =
+  document.getElementById("waxSeal");
+
+const readLetterBtn =
+  document.getElementById("readLetterBtn");
 
 let envelopeOpened = false;
 
@@ -167,19 +189,21 @@ readLetterBtn.addEventListener("click", () => {
 });
 
 
-/* =========================================
-   6. PAGE 2 — TYPEWRITER LETTER
-========================================= */
+/* ==================================================
+   06. PAGE 2 — TYPEWRITER LETTER
+================================================== */
 
-const letterLines = document.querySelectorAll(".typewriter-line");
+const letterLines =
+  document.querySelectorAll(".typewriter-line");
 
-const letterNextBtn = document.getElementById("letterNextBtn");
+const letterNextBtn =
+  document.getElementById("letterNextBtn");
 
 let letterStarted = false;
 let typingFinished = false;
 
 
-function typeText(element, text, speed) {
+function typeText(element, text, speed = 22) {
   return new Promise((resolve) => {
     element.textContent = "";
 
@@ -188,9 +212,11 @@ function typeText(element, text, speed) {
     function typeCharacter() {
       if (index < text.length) {
         element.textContent += text.charAt(index);
+
         index++;
 
         setTimeout(typeCharacter, speed);
+
       } else {
         resolve();
       }
@@ -209,9 +235,9 @@ async function startLetterTyping() {
   letterNextBtn.disabled = true;
   letterNextBtn.textContent = "A little moment...";
 
-  const originalTexts = Array.from(letterLines).map((line) => {
-    return line.textContent.trim();
-  });
+  const originalTexts = Array.from(letterLines).map(
+    (line) => line.textContent.trim()
+  );
 
   letterLines.forEach((line) => {
     line.textContent = "";
@@ -224,7 +250,9 @@ async function startLetterTyping() {
       22
     );
 
-    await new Promise((resolve) => setTimeout(resolve, 450));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 450);
+    });
   }
 
   typingFinished = true;
@@ -242,14 +270,21 @@ letterNextBtn.addEventListener("click", () => {
 });
 
 
-/* =========================================
-   7. PAGE 3 — LITTLE GIFT SHOP
-========================================= */
+/* ==================================================
+   07. PAGE 3 — LITTLE GIFT SHOP
+================================================== */
 
-const christmasGift = document.getElementById("christmasGift");
-const giftSurprise = document.getElementById("giftSurprise");
-const giftHint = document.getElementById("giftHint");
-const giftNextBtn = document.getElementById("giftNextBtn");
+const christmasGift =
+  document.getElementById("christmasGift");
+
+const giftSurprise =
+  document.getElementById("giftSurprise");
+
+const giftHint =
+  document.getElementById("giftHint");
+
+const giftNextBtn =
+  document.getElementById("giftNextBtn");
 
 let giftOpened = false;
 
@@ -290,26 +325,39 @@ giftNextBtn.addEventListener("click", () => {
 });
 
 
-/* =========================================
-   8. PAGE 4 — CHRISTMAS MEMORY HALL
-========================================= */
+/* ==================================================
+   08. PAGE 4 — CHRISTMAS MEMORY HALL
+================================================== */
 
-const memoryForm = document.getElementById("memoryForm");
-const memoryName = document.getElementById("memoryName");
-const memoryPhoto = document.getElementById("memoryPhoto");
+const memoryForm =
+  document.getElementById("memoryForm");
 
-const memorySubmitBtn = document.getElementById("memorySubmitBtn");
-const memoryStatus = document.getElementById("memoryStatus");
-const memoryBoard = document.getElementById("memoryBoard");
+const memoryName =
+  document.getElementById("memoryName");
 
-const memoryNextBtn = document.getElementById("memoryNextBtn");
+const memoryPhoto =
+  document.getElementById("memoryPhoto");
+
+const memorySubmitBtn =
+  document.getElementById("memorySubmitBtn");
+
+const memoryStatus =
+  document.getElementById("memoryStatus");
+
+const memoryBoard =
+  document.getElementById("memoryBoard");
+
+const memoryNextBtn =
+  document.getElementById("memoryNextBtn");
 
 
-/* LOAD MEMORIES */
+/* LOAD SHARED MEMORIES */
 
 async function loadMemories() {
   memoryBoard.innerHTML = `
-    <p class="empty-message">Gathering our little memories...</p>
+    <p class="empty-message">
+      Gathering our little memories...
+    </p>
   `;
 
   const { data, error } = await supabaseClient
@@ -323,7 +371,7 @@ async function loadMemories() {
     memoryBoard.innerHTML = `
       <p class="empty-message">
         Our memories could not be loaded just yet.
-        Please try refreshing the page.
+        Please try again later.
       </p>
     `;
 
@@ -343,17 +391,17 @@ async function loadMemories() {
   }
 
   data.forEach((memory) => {
-    const imageUrl = supabaseClient
+    const { data: imageData } = supabaseClient
       .storage
       .from("christmas-memories")
-      .getPublicUrl(memory.image_path).data.publicUrl;
+      .getPublicUrl(memory.image_path);
 
     const card = document.createElement("div");
-
     card.className = "memory-card";
 
     const image = document.createElement("img");
-    image.src = imageUrl;
+
+    image.src = imageData.publicUrl;
     image.alt = `Christmas memory from ${memory.name}`;
     image.loading = "lazy";
 
@@ -401,19 +449,21 @@ memoryForm.addEventListener("submit", async (event) => {
 
   memorySubmitBtn.disabled = true;
   memorySubmitBtn.textContent = "Saving Your Memory...";
-  memoryStatus.textContent = "A little moment is finding its place...";
+
+  memoryStatus.textContent =
+    "A little moment is finding its place...";
 
   try {
-    const fileExtension =
+    const extension =
       file.name.split(".").pop().toLowerCase();
 
     const safeExtension =
-      /^[a-z0-9]+$/.test(fileExtension)
-        ? fileExtension
+      /^[a-z0-9]+$/.test(extension)
+        ? extension
         : "jpg";
 
     const uniqueFileName =
-      `${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExtension}`;
+      `${Date.now()}-${crypto.randomUUID()}.${safeExtension}`;
 
     const filePath = uniqueFileName;
 
@@ -432,12 +482,10 @@ memoryForm.addEventListener("submit", async (event) => {
 
     const { error: insertError } = await supabaseClient
       .from("memories")
-      .insert([
-        {
-          name: name,
-          image_path: filePath
-        }
-      ]);
+      .insert({
+        name: name,
+        image_path: filePath
+      });
 
     if (insertError) {
       throw insertError;
@@ -455,6 +503,7 @@ memoryForm.addEventListener("submit", async (event) => {
 
     memoryStatus.textContent =
       "Something went wrong while saving your memory. Please try again.";
+
   } finally {
     memorySubmitBtn.disabled = false;
     memorySubmitBtn.textContent = "Add My Memory";
@@ -468,26 +517,45 @@ memoryNextBtn.addEventListener("click", () => {
 });
 
 
-/* =========================================
-   9. PAGE 5 — CHRISTMAS WISH TREE
-========================================= */
+/* ==================================================
+   09. PAGE 5 — CHRISTMAS WISH TREE
+================================================== */
 
-const wishForm = document.getElementById("wishForm");
-const wishName = document.getElementById("wishName");
-const wishMessage = document.getElementById("wishMessage");
+const wishForm =
+  document.getElementById("wishForm");
 
-const wishSubmitBtn = document.getElementById("wishSubmitBtn");
-const wishStatus = document.getElementById("wishStatus");
+const wishName =
+  document.getElementById("wishName");
 
-const ornamentBoard = document.getElementById("ornamentBoard");
-const wishCount = document.getElementById("wishCount");
+const wishMessage =
+  document.getElementById("wishMessage");
 
-const wishPopup = document.getElementById("wishPopup");
-const popupName = document.getElementById("popupName");
-const popupMessage = document.getElementById("popupMessage");
-const closeWishPopup = document.getElementById("closeWishPopup");
+const wishSubmitBtn =
+  document.getElementById("wishSubmitBtn");
 
-const wishNextBtn = document.getElementById("wishNextBtn");
+const wishStatus =
+  document.getElementById("wishStatus");
+
+const ornamentBoard =
+  document.getElementById("ornamentBoard");
+
+const wishCount =
+  document.getElementById("wishCount");
+
+const wishPopup =
+  document.getElementById("wishPopup");
+
+const popupName =
+  document.getElementById("popupName");
+
+const popupMessage =
+  document.getElementById("popupMessage");
+
+const closeWishPopup =
+  document.getElementById("closeWishPopup");
+
+const wishNextBtn =
+  document.getElementById("wishNextBtn");
 
 
 /* ORNAMENT POSITIONS */
@@ -513,7 +581,8 @@ const ornamentPositions = [
 async function loadWishes() {
   ornamentBoard.innerHTML = "";
 
-  wishCount.textContent = "Gathering little wishes...";
+  wishCount.textContent =
+    "Gathering little wishes...";
 
   const { data, error } = await supabaseClient
     .from("wishes")
@@ -584,19 +653,20 @@ wishForm.addEventListener("submit", async (event) => {
   }
 
   wishSubmitBtn.disabled = true;
-  wishSubmitBtn.textContent = "Hanging Your Wish...";
+
+  wishSubmitBtn.textContent =
+    "Hanging Your Wish...";
+
   wishStatus.textContent =
     "Finding a little place on our tree...";
 
   try {
     const { error } = await supabaseClient
       .from("wishes")
-      .insert([
-        {
-          name: name,
-          message: message
-        }
-      ]);
+      .insert({
+        name: name,
+        message: message
+      });
 
     if (error) {
       throw error;
@@ -614,6 +684,7 @@ wishForm.addEventListener("submit", async (event) => {
 
     wishStatus.textContent =
       "Something went wrong. Please try again.";
+
   } finally {
     wishSubmitBtn.disabled = false;
     wishSubmitBtn.textContent = "Hang My Wish";
@@ -621,9 +692,9 @@ wishForm.addEventListener("submit", async (event) => {
 });
 
 
-/* =========================================
+/* ==================================================
    10. WISH POPUP
-========================================= */
+================================================== */
 
 function openWishPopup(wish) {
   popupName.textContent = wish.name;
@@ -661,11 +732,12 @@ wishNextBtn.addEventListener("click", () => {
 });
 
 
-/* =========================================
-   11. SNOWFALL ANIMATION
-========================================= */
+/* ==================================================
+   11. SNOWFALL
+================================================== */
 
-const snowfall = document.getElementById("snowfall");
+const snowfall =
+  document.getElementById("snowfall");
 
 function createSnowflake() {
   if (!snowfall) return;
@@ -694,13 +766,12 @@ function createSnowflake() {
   }, 15000);
 }
 
-
 setInterval(createSnowflake, 450);
 
 
-/* =========================================
+/* ==================================================
    12. INITIALIZATION
-========================================= */
+================================================== */
 
 showPage(1);
 
