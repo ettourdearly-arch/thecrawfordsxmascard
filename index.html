@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>A Christmas to Remember</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- CHRISTMAS MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="assets/music/xmas-bg-sound.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="giftSound">
+    <source src="assets/music/gift-unwrap.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="flipSound">
+    <source src="assets/music/flip-sound-effect.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 01: CHRISTMAS POST OFFICE -->
+  <section class="page active" id="page1">
+
+    <p class="eyebrow">A LITTLE CHRISTMAS CORRESPONDENCE</p>
+
+    <h1>A Christmas to Remember</h1>
+
+    <h2>Dear, <span id="recipient">Christmas Darling</span>!</h2>
+
+    <p>A little letter has arrived just for you.</p>
+
+    <button onclick="openLetter()">
+      Open your letter ♡
+    </button>
+
+  </section>
+
+
+  <!-- PAGE 02: CHRISTMAS LETTER -->
+  <section class="page" id="page2">
+
+    <p class="eyebrow">A LETTER FROM OUR LITTLE HEARTS</p>
+
+    <h1>Dear Christmas Darling,</h1>
+
+    <div class="letter">
+      <p>
+        [Your Christmas greeting will go here.]
+      </p>
+
+      <p>
+        With love and warmest wishes,
+      </p>
+
+      <h2>Charmaine & Beyo</h2>
+    </div>
+
+    <button onclick="nextPage(3)">Continue →</button>
+
+  </section>
+
+
+  <!-- PAGE 03: CHRISTMAS GIFTS -->
+  <section class="page" id="page3">
+
+    <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+    <h1>The Christmas Gift Shop</h1>
+
+    <p>A little present, wrapped with love.</p>
+
+    <div class="gift-box" onclick="openGift()">
+      🎁
+      <p>Open your present!</p>
+    </div>
+
+    <div id="giftVideo" hidden>
+      <video controls playsinline>
+        <source src="assets/videos/gift-video.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <button onclick="nextPage(4)">Continue →</button>
+
+  </section>
+
+
+  <!-- PAGE 04: MEMORY HALL -->
+  <section class="page" id="page4">
+
+    <p class="eyebrow">OUR LITTLE CHRISTMAS MEMORIES</p>
+
+    <h1>The Christmas Memory Hall</h1>
+
+    <p>Leave a little piece of your Christmas with us.</p>
+
+    <input type="file" accept="image/*" id="photoUpload">
+
+    <button onclick="nextPage(5)">Continue →</button>
+
+  </section>
+
+
+  <!-- PAGE 05: WISHING TREE -->
+  <section class="page" id="page5">
+
+    <p class="eyebrow">A WISH FOR THE COMING YEAR</p>
+
+    <h1>The Wishing Tree</h1>
+
+    <p>Tell us one little wish for 2027.</p>
+
+    <textarea id="wish" placeholder="A little wish of mine..."></textarea>
+
+    <button onclick="nextPage(6)">Continue →</button>
+
+  </section>
+
+
+  <!-- PAGE 06: CHRISTMAS FAREWELL -->
+  <section class="page" id="page6">
+
+    <p class="eyebrow">UNTIL THE NEXT CHRISTMAS</p>
+
+    <h1>With All Our Love</h1>
+
+    <img
+      src="assets/images/the-crawfords.jpg"
+      alt="The Crawfords"
+      class="family-photo"
+    >
+
+    <p>
+      Wishing you warmth, happiness and countless little wonders.
+    </p>
+
+    <h2>Charmaine & Beyo</h2>
+
+    <p>Have the merriest Christmas! ♡</p>
+
+    <button onclick="nextPage(1)">Read again ↺</button>
+
+  </section>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
