@@ -167,74 +167,47 @@
     </section>
 
 
-    <!-- =================================
-         PAGE 3 — LITTLE GIFT SHOP
-    ================================== -->
+<!-- PAGE THREE — LITTLE GIFT SHOP -->
 
-    <section class="page" id="page3">
+<section class="page" id="page3">
+  <div class="page-content gift-content">
 
-      <div class="page-content gift-content">
+    <p class="eyebrow">A Little Something for You</p>
 
-        <p class="eyebrow">
-          A Little Something for You
-        </p>
+    <h2 class="section-title handwritten-title">
+      The Little Gift Shop
+    </h2>
 
-        <h2 class="section-title handwritten-title">
-          The Little Gift Shop
-        </h2>
+    <p class="page-description">
+      A little present has been waiting just for you.
+      Go on, give it a little tap!
+    </p>
 
-        <p class="page-description">
-          A tiny parcel, wrapped with a whole lot of affection.
-        </p>
+    <button
+      class="christmas-gift"
+      id="christmasGift"
+      aria-label="Open your Christmas gift"
+    >
+      <img
+        src="./the%20gifts.png"
+        alt="A little Christmas gift"
+        class="gift-image"
+      >
+    </button>
 
-        <button
-          class="christmas-gift"
-          id="christmasGift"
-          type="button"
-          onclick="openGift()"
-          aria-label="Unwrap the Christmas gift"
-        >
+    <p class="gift-hint">
+      ✧ click to unwrap your little surprise ✧
+    </p>
 
-          <span class="gift-lid"></span>
-          <span class="gift-box"></span>
-          <span class="gift-ribbon"></span>
-          <span class="gift-bow"></span>
+    <div class="gift-video-wrapper hidden" id="giftVideo">
+      <video controls playsinline preload="auto">
+        <source src="./gift%20video.mp4" type="video/mp4">
+        Your browser does not support the video.
+      </video>
+    </div>
 
-        </button>
-
-        <p class="gift-hint" id="giftHint">
-          Give the little present a click.
-        </p>
-
-        <div class="gift-video-wrapper hidden" id="giftVideo">
-
-          <video
-            controls
-            playsinline
-            preload="auto"
-          >
-            <source
-              src="./gift%20video.mp4"
-              type="video/mp4"
-            >
-
-            Your browser does not support the video element.
-
-          </video>
-
-        </div>
-
-        <button
-          class="primary-button"
-          type="button"
-          onclick="nextPage(4)"
-        >
-          Visit our Memory Hall
-        </button>
-
-      </div>
-
-    </section>
+  </div>
+</section>
 
 
     <!-- =================================
