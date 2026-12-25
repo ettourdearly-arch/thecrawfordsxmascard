@@ -1,4 +1,3 @@
-
 /* ==================================================
    A CHRISTMAS TO REMEMBER
    THE CRAWFORDS — COMPLETE STYLESHEET
@@ -792,8 +791,6 @@ main {
 
   margin-top: 12px;
 }
-
-
 /* ==================================================
    11. PAGE 4 — MEMORY HALL
 ================================================== */
@@ -886,19 +883,26 @@ main {
   overflow-wrap: anywhere;
 }
 
+
+/* MEMORY BOARD */
+
 .memory-board {
   display: grid;
 
   grid-template-columns: repeat(
     auto-fit,
-    minmax(180px, 1fr)
+    minmax(190px, 1fr)
   );
 
-  gap: 20px;
+  align-items: start;
+
+  gap: 30px 24px;
 
   width: 100%;
 
   margin: 30px auto;
+
+  padding: 15px 5px 35px;
 
   text-align: left;
 }
@@ -914,50 +918,118 @@ main {
   font-size: 18px;
 
   color: var(--cream);
+
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
 }
 
-.memory-card {
-  background: var(--paper);
 
-  padding: 10px 10px 16px;
+/* POLAROID PHOTO FRAME */
+
+.memory-card {
+  position: relative;
+
+  width: 100%;
+
+  padding: 11px 11px 17px;
+
+  background: var(--paper);
 
   border: 1px solid var(--gold);
 
-  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 7px 20px rgba(0, 0, 0, 0.2);
 
-  transform: rotate(-1deg);
+  transform: rotate(-1.5deg);
 
-  transition: transform 0.3s ease;
+  animation: polaroidFloat 5s ease-in-out infinite;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
-.memory-card:nth-child(even) {
-  transform: rotate(1.5deg);
-}
 
-.memory-card:hover {
-  transform: translateY(-5px) rotate(0deg);
-}
+/* KEEP ORIGINAL PHOTO RATIO */
 
 .memory-card img {
   display: block;
 
   width: 100%;
-  height: 190px;
 
-  object-fit: cover;
+  height: auto;
+
+  max-height: none;
+
+  object-fit: contain;
+
+  object-position: center;
 }
+
+
+/* DIFFERENT POLAROID ANGLES */
+
+.memory-card:nth-child(even) {
+  transform: rotate(1.5deg);
+
+  animation-delay: -2s;
+}
+
+.memory-card:nth-child(3n) {
+  transform: rotate(-2deg);
+
+  animation-delay: -3s;
+}
+
+
+/* FLOATING LIKE PHOTOGRAPHS ON WATER */
+
+@keyframes polaroidFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  25% {
+    translate: 0 -5px;
+  }
+
+  50% {
+    translate: 0 -11px;
+  }
+
+  75% {
+    translate: 0 -5px;
+  }
+}
+
+
+/* HOVER EFFECT */
+
+.memory-card:hover {
+  z-index: 5;
+
+  transform: translateY(-7px) rotate(0deg);
+
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.28);
+}
+
+
+/* NAME UNDER PHOTO */
 
 .memory-card p {
   text-align: center;
 
   font-family: "Miss Fajardose", cursive;
 
-  font-size: 34px;
+  font-size: 36px;
+
+  line-height: 1.3;
 
   color: var(--christmas-red);
 
-  margin-top: 8px;
+  margin-top: 12px;
+
+  margin-bottom: 0;
 }
 
 
@@ -1159,8 +1231,6 @@ main {
     transform: translateY(0);
   }
 }
-
-
 /* ==================================================
    14. PAGE 6 — CLOSING
 ================================================== */
@@ -1523,11 +1593,25 @@ main {
   }
 
   .memory-board {
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 14px;
+
+    padding: 12px 3px 28px;
+  }
+
+  .memory-card {
+    padding: 8px 8px 13px;
   }
 
   .memory-card img {
-    height: 145px;
+    width: 100%;
+
+    height: auto;
+
+    max-height: none;
+
+    object-fit: contain;
   }
 
   .memory-card p {
