@@ -1,66 +1,64 @@
 
 /* =========================================
-   A CHRISTMAS TO REMEMBER
-   THE CRAWFORDS
+   THE CRAWFORDS — CHRISTMAS WEBSITE
+   MAIN JAVASCRIPT
 ========================================= */
 
 
 /* =========================================
-   ELEMENT REFERENCES
+   SUPABASE CONNECTION
 ========================================= */
 
-const envelope = document.getElementById("envelope");
+const SUPABASE_URL = "https://dbeatwqtncwskwifbdza.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_u76lUhF-8DNMQjSGep75Jw_mtbkc2GP";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const envelope = document.querySelector(".envelope");
+const waxSeal = document.getElementById("waxSeal");
 const envelopeHint = document.getElementById("envelopeHint");
 const readLetterButton = document.getElementById("readLetterButton");
 
 const backgroundMusic = document.getElementById("backgroundMusic");
 const giftSound = document.getElementById("giftSound");
 const flipSound = document.getElementById("flipSound");
-const musicToggle = document.getElementById("musicToggle");
 
 const christmasGift = document.getElementById("christmasGift");
-const giftVideo = document.getElementById("giftVideo");
 const giftHint = document.getElementById("giftHint");
+const giftVideo = document.getElementById("giftVideo");
 
-const memoryBoard = document.getElementById("memoryBoard");
-const photoUpload = document.getElementById("photoUpload");
-const photoName = document.getElementById("photoName");
-
-const ornamentBoard = document.getElementById("ornamentBoard");
-const wishName = document.getElementById("wishName");
-const wishInput = document.getElementById("wish");
-const wishCount = document.getElementById("wishCount");
-
-const wishPopup = document.getElementById("wishPopup");
-const popupName = document.getElementById("popupName");
-const popupMessage = document.getElementById("popupMessage");
-
-
-/* =========================================
-   WEBSITE STATE
-========================================= */
-
-let currentPage = 1;
-let musicPlaying = false;
 let envelopeOpened = false;
 let giftOpened = false;
+let musicPlaying = false;
+let letterHasTyped = false;
 
 
 /* =========================================
-   MUSIC
+   AUDIO
 ========================================= */
 
-function updateMusicButton() {
-  if (!musicToggle) return;
+function playSound(audio) {
+  if (!audio) return;
 
-  musicToggle.textContent = musicPlaying
-    ? "Music on"
-    : "Music off";
+  audio.currentTime = 0;
+
+  audio.play().catch(() => {
+    console.log("Audio playback was blocked by the browser.");
+  });
 }
 
 
 function startBackgroundMusic() {
-  if (!backgroundMusic || musicPlaying) return;
+  if (!backgroundMusic) return;
 
   backgroundMusic.volume = 0.35;
 
@@ -69,74 +67,73 @@ function startBackgroundMusic() {
       musicPlaying = true;
       updateMusicButton();
     })
-    .catch(error => {
-      console.log("Background music playback failed:", error);
+    .catch(() => {
+      musicPlaying = false;
+      updateMusicButton();
     });
+}
+
+
+function updateMusicButton() {
+  const button = document.getElementById("musicToggle");
+
+  if (!button) return;
+
+  button.textContent = musicPlaying ? "Music on" : "Music off";
 }
 
 
 function toggleMusic() {
   if (!backgroundMusic) return;
 
-  if (musicPlaying) {
+  if (backgroundMusic.paused) {
+    backgroundMusic.volume = 0.35;
+
+    backgroundMusic.play()
+      .then(() => {
+        musicPlaying = true;
+        updateMusicButton();
+      })
+      .catch(() => {
+        musicPlaying = false;
+        updateMusicButton();
+      });
+
+  } else {
     backgroundMusic.pause();
     musicPlaying = false;
     updateMusicButton();
-    return;
   }
-
-  startBackgroundMusic();
-}
-
-
-function playSound(audioElement) {
-  if (!audioElement) return;
-
-  audioElement.currentTime = 0;
-
-  audioElement.play().catch(error => {
-    console.log("Sound effect playback failed:", error);
-  });
 }
 
 
 /* =========================================
-   PAGE 1 — CHRISTMAS POST OFFICE
+   PAGE 1 — OPEN ENVELOPE
 ========================================= */
 
 function openLetter() {
-  if (envelopeOpened || !envelope) return;
+  if (envelopeOpened) return;
 
   envelopeOpened = true;
 
-  // Start background music after the visitor clicks the seal.
   startBackgroundMusic();
-
-  // Play envelope sound.
   playSound(flipSound);
 
-  // Press and remove the wax seal.
-  envelope.classList.add("seal-pressed");
+  waxSeal.classList.add("seal-pressed");
 
   if (envelopeHint) {
-    envelopeHint.textContent =
-      "unsealing a little christmas letter...";
+    envelopeHint.textContent = "Your little Christmas letter is opening...";
   }
 
-  // Open the envelope flap.
   setTimeout(() => {
     envelope.classList.add("opened");
   }, 450);
 
-  // Show the letter button.
   setTimeout(() => {
-    if (envelopeHint) {
-      envelopeHint.textContent =
-        "a little letter, just for you.";
-    }
+    readLetterButton.classList.remove("hidden");
 
-    if (readLetterButton) {
-      readLetterButton.hidden = false;
+    if (envelopeHint) {
+      envelopeHint.textContent = "A little letter, written with love.";
     }
   }, 1800);
 }
@@ -147,9 +144,7 @@ function openLetter() {
 ========================================= */
 
 function nextPage(pageNumber) {
-  const targetPage = document.getElementById(
-    `page${pageNumber}`
-  );
+  const targetPage = document.getElementById(`page${pageNumber}`);
 
   if (!targetPage) return;
 
@@ -157,193 +152,229 @@ function nextPage(pageNumber) {
     page.classList.remove("active");
   });
 
+  document.querySelectorAll(".nav-dot").forEach(dot => {
+    dot.classList.remove("active");
+  });
+
   targetPage.classList.add("active");
 
-  currentPage = pageNumber;
+  const activeDot = document.querySelector(
+    `.nav-dot[data-page="${pageNumber}"]`
+  );
 
-  updateNavigation();
-
-  if (pageNumber !== 1) {
-    playSound(flipSound);
+  if (activeDot) {
+    activeDot.classList.add("active");
   }
+
+  playSound(flipSound);
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-}
 
-
-function updateNavigation() {
-  document.querySelectorAll(".nav-dot").forEach(dot => {
-    const pageNumber = Number(dot.dataset.page);
-
-    dot.classList.toggle(
-      "active",
-      pageNumber === currentPage
-    );
-  });
-}
-
-
-function initializeNavigation() {
-  document.querySelectorAll(".nav-dot").forEach(dot => {
-    dot.addEventListener("click", () => {
-      const pageNumber = Number(dot.dataset.page);
-      nextPage(pageNumber);
-    });
-  });
-
-  updateNavigation();
+  if (pageNumber === 2 && !letterHasTyped) {
+    setTimeout(typewriterLetter, 500);
+  }
 }
 
 
 /* =========================================
-   PAGE 3 — LITTLE GIFT SHOP
+   PAGE 2 — TYPEWRITER LETTER
+========================================= */
+
+function typewriterLetter() {
+  if (letterHasTyped) return;
+
+  letterHasTyped = true;
+
+  const paragraphs = document.querySelectorAll(
+    "#page2 .typewriter-line"
+  );
+
+  let paragraphIndex = 0;
+
+  function typeNextParagraph() {
+    if (paragraphIndex >= paragraphs.length) return;
+
+    const paragraph = paragraphs[paragraphIndex];
+    const originalText = paragraph.textContent.trim();
+
+    paragraph.textContent = "";
+    paragraph.classList.add("typing");
+
+    let characterIndex = 0;
+
+    function typeCharacter() {
+      if (characterIndex < originalText.length) {
+        paragraph.textContent += originalText.charAt(characterIndex);
+
+        characterIndex++;
+
+        setTimeout(typeCharacter, 24);
+
+      } else {
+        paragraphIndex++;
+
+        setTimeout(typeNextParagraph, 450);
+      }
+    }
+
+    typeCharacter();
+  }
+
+  typeNextParagraph();
+}
+
+
+/* =========================================
+   PAGE 3 — OPEN GIFT
 ========================================= */
 
 function openGift() {
-  if (giftOpened || !christmasGift) return;
+  if (giftOpened) return;
 
   giftOpened = true;
 
   playSound(giftSound);
 
-  christmasGift.classList.add("gift-opening");
+  christmasGift.classList.add("opened");
+
+  if (giftHint) {
+    giftHint.textContent = "A little surprise, just for you.";
+  }
 
   setTimeout(() => {
-    christmasGift.hidden = true;
+    christmasGift.classList.add("hidden");
 
-    if (giftHint) {
-      giftHint.hidden = true;
-    }
+    giftVideo.classList.remove("hidden");
 
-    if (giftVideo) {
-      giftVideo.hidden = false;
-
-      const video = giftVideo.querySelector("video");
-
-      if (video) {
-        video.pause();
-        video.currentTime = 0;
-        video.autoplay = false;
-      }
-    }
-  }, 900);
+  }, 750);
 }
 
 
 /* =========================================
-   PAGE 4 — CHRISTMAS MEMORY HALL
-   LOCAL STORAGE
+   PAGE 4 — MEMORY HALL
 ========================================= */
 
-function getMemories() {
-  try {
-    return JSON.parse(
-      localStorage.getItem("crawfordChristmasMemories")
-    ) || [];
-  } catch (error) {
-    return [];
-  }
-}
+const memoryBoard = document.getElementById("memoryBoard");
+
+const memoryPositions = [
+  { rotation: -2 },
+  { rotation: 2 },
+  { rotation: -1 },
+  { rotation: 1.5 }
+];
 
 
-function saveMemories(memories) {
-  try {
-    localStorage.setItem(
-      "crawfordChristmasMemories",
-      JSON.stringify(memories)
-    );
-
-    return true;
-
-  } catch (error) {
-    alert(
-      "Your memory could not be saved. Browser storage may be full."
-    );
-
-    return false;
-  }
-}
-
-
-function renderMemories() {
+async function loadMemories() {
   if (!memoryBoard) return;
 
   memoryBoard.innerHTML = "";
 
-  const memories = getMemories();
+  const { data, error } = await db
+    .from("memories")
+    .select("*")
+    .order("created_at", { ascending: true });
 
-  memories.forEach(memory => {
-    const card = document.createElement("div");
+  if (error) {
+    console.error("Could not load memories:", error);
+    memoryBoard.textContent = "Memories could not be loaded. Please try again.";
+    return;
+  }
+
+  for (const memory of data) {
+    const { data: imageData } = db.storage
+      .from("christmas-memories")
+      .getPublicUrl(memory.image_path);
+
+    const card = document.createElement("article");
     card.className = "memory-card";
 
     const image = document.createElement("img");
+    image.src = imageData.publicUrl;
+    image.alt = `Christmas memory shared by ${memory.name}`;
+    image.loading = "lazy";
 
-    image.src = memory.image;
-    image.alt = memory.name || "Christmas memory";
-
-    const caption = document.createElement("p");
-
-    caption.textContent =
-      memory.name || "A Christmas memory";
+    const name = document.createElement("p");
+    name.textContent = memory.name;
 
     card.appendChild(image);
-    card.appendChild(caption);
+    card.appendChild(name);
 
     memoryBoard.appendChild(card);
-  });
+  }
 }
 
 
-function uploadMemory() {
-  if (!photoUpload || !photoUpload.files.length) {
-    alert("Please choose a Christmas photo first.");
+async function uploadMemory() {
+  const nameInput = document.getElementById("photoName");
+  const fileInput = document.getElementById("photoUpload");
+  const status = document.getElementById("memoryStatus");
+
+  const name = nameInput.value.trim();
+  const file = fileInput.files[0];
+
+  if (!name || !file) {
+    status.textContent = "Please enter your name and choose a photograph.";
     return;
   }
 
-  const file = photoUpload.files[0];
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
 
-  if (!file.type.startsWith("image/")) {
-    alert("Please upload an image file.");
+  if (!allowedTypes.includes(file.type)) {
+    status.textContent = "Please upload a JPG, PNG, or WebP image.";
     return;
   }
 
-  if (file.size > 2 * 1024 * 1024) {
-    alert("Please choose a photo smaller than 2 MB.");
+  if (file.size > 5 * 1024 * 1024) {
+    status.textContent = "Your photograph must be smaller than 5 MB.";
     return;
   }
 
-  const reader = new FileReader();
+  status.textContent = "Uploading your little memory...";
 
-  reader.onload = event => {
-    const memories = getMemories();
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
 
-    memories.push({
-      name: photoName?.value.trim() || "A Christmas memory",
-      image: event.target.result,
-      date: new Date().toISOString()
+  const filePath =
+    `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+
+  const { error: uploadError } = await db.storage
+    .from("christmas-memories")
+    .upload(filePath, file, {
+      contentType: file.type,
+      upsert: false
     });
 
-    if (saveMemories(memories)) {
-      renderMemories();
+  if (uploadError) {
+    console.error(uploadError);
+    status.textContent = "The photograph could not be uploaded. Please try again.";
+    return;
+  }
 
-      photoUpload.value = "";
+  const { error: insertError } = await db
+    .from("memories")
+    .insert({
+      name: name,
+      image_path: filePath
+    });
 
-      if (photoName) {
-        photoName.value = "";
-      }
+  if (insertError) {
+    console.error(insertError);
+    status.textContent = "The photo was uploaded, but could not be added to the hall.";
+    return;
+  }
 
-      alert("Your Christmas memory has been added.");
-    }
-  };
+  nameInput.value = "";
+  fileInput.value = "";
 
-  reader.onerror = () => {
-    alert("Something went wrong while reading your photo.");
-  };
+  status.textContent = "Your memory has found a little home here!";
 
-  reader.readAsDataURL(file);
+  await loadMemories();
 }
 
 
@@ -351,40 +382,10 @@ function uploadMemory() {
    PAGE 5 — CHRISTMAS WISH TREE
 ========================================= */
 
-function getWishes() {
-  try {
-    return JSON.parse(
-      localStorage.getItem("crawfordChristmasWishes")
-    ) || [];
-  } catch (error) {
-    return [];
-  }
-}
+const ornamentBoard = document.getElementById("ornamentBoard");
+const wishCount = document.getElementById("wishCount");
 
-
-function saveWishes(wishes) {
-  try {
-    localStorage.setItem(
-      "crawfordChristmasWishes",
-      JSON.stringify(wishes)
-    );
-
-    return true;
-
-  } catch (error) {
-    alert("Your wish could not be saved.");
-    return false;
-  }
-}
-
-
-/*
-   Ornament positions are percentages within
-   the ornament-board, which is inset inside
-   the Christmas tree illustration.
-*/
-
-const ornamentPositions = [
+const wishPositions = [
   { left: 50, top: 8 },
   { left: 29, top: 20 },
   { left: 70, top: 20 },
@@ -402,105 +403,122 @@ const ornamentPositions = [
 ];
 
 
-function renderWishes() {
+async function loadWishes() {
   if (!ornamentBoard) return;
 
   ornamentBoard.innerHTML = "";
 
-  const wishes = getWishes();
+  const { data, error } = await db
+    .from("wishes")
+    .select("*")
+    .order("created_at", { ascending: true });
 
-  wishes.forEach((wish, index) => {
+  if (error) {
+    console.error("Could not load wishes:", error);
+    wishCount.textContent = "Wishes could not be loaded. Please try again.";
+    return;
+  }
+
+  wishCount.textContent = data.length === 0
+    ? "A tree waiting for its first little wish."
+    : `${data.length} little ${data.length === 1 ? "wish" : "wishes"} upon our tree.`;
+
+  data.forEach((wish, index) => {
+    const position = wishPositions[index % wishPositions.length];
+
     const ornament = document.createElement("button");
 
     ornament.type = "button";
     ornament.className = "wish-ornament";
-
-    // Display the sender's name.
     ornament.textContent = wish.name;
 
-    ornament.title = wish.name;
+    ornament.style.left = `${position.left}%`;
+    ornament.style.top = `${position.top}%`;
 
     ornament.setAttribute(
       "aria-label",
       `Read Christmas wish from ${wish.name}`
     );
 
-    const position =
-      ornamentPositions[index % ornamentPositions.length];
-
-    ornament.style.left = `${position.left}%`;
-    ornament.style.top = `${position.top}%`;
-
     ornament.addEventListener("click", () => {
-      showWish(index);
+      showWish(wish);
     });
 
     ornamentBoard.appendChild(ornament);
   });
-
-  if (wishCount) {
-    wishCount.textContent =
-      `${wishes.length} ${wishes.length === 1 ? "wish" : "wishes"} on our tree`;
-  }
 }
 
 
-function submitWish() {
-  const name = wishName?.value.trim();
-  const message = wishInput?.value.trim();
+async function submitWish() {
+  const nameInput = document.getElementById("wishName");
+  const messageInput = document.getElementById("wish");
+  const status = document.getElementById("wishStatus");
+
+  const name = nameInput.value.trim();
+  const message = messageInput.value.trim();
 
   if (!name || !message) {
-    alert("Please write your name and Christmas wish first.");
+    status.textContent = "Please fill in both fields first.";
     return;
   }
 
-  if (message.length > 300) {
-    alert("Please keep your wish under 300 characters.");
+  status.textContent = "Hanging your little wish...";
+
+  const { error } = await db
+    .from("wishes")
+    .insert({
+      name: name,
+      message: message
+    });
+
+  if (error) {
+    console.error(error);
+    status.textContent = "Your wish could not be saved. Please try again.";
     return;
   }
 
-  const wishes = getWishes();
+  nameInput.value = "";
+  messageInput.value = "";
 
-  wishes.push({
-    name: name,
-    message: message,
-    date: new Date().toISOString()
-  });
+  status.textContent = "Your wish is now part of our Christmas tree!";
 
-  if (saveWishes(wishes)) {
-    renderWishes();
-
-    wishName.value = "";
-    wishInput.value = "";
-
-    alert("Your wish has been added to the tree.");
-  }
+  await loadWishes();
 }
 
 
-function showWish(index) {
-  const wishes = getWishes();
-  const wish = wishes[index];
+/* =========================================
+   WISH POPUP
+========================================= */
 
-  if (!wish || !wishPopup) return;
+function showWish(wish) {
+  const popup = document.getElementById("wishPopup");
+  const popupName = document.getElementById("popupName");
+  const popupMessage = document.getElementById("popupMessage");
 
-  if (popupName) {
-    popupName.textContent = wish.name;
-  }
+  popupName.textContent = wish.name;
+  popupMessage.textContent = wish.message;
 
-  if (popupMessage) {
-    popupMessage.textContent = wish.message;
-  }
-
-  wishPopup.hidden = false;
+  popup.classList.remove("hidden");
 }
 
 
 function closeWish() {
-  if (wishPopup) {
-    wishPopup.hidden = true;
-  }
+  document.getElementById("wishPopup").classList.add("hidden");
 }
+
+
+document.getElementById("wishPopup").addEventListener("click", event => {
+  if (event.target.id === "wishPopup") {
+    closeWish();
+  }
+});
+
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeWish();
+  }
+});
 
 
 /* =========================================
@@ -508,58 +526,26 @@ function closeWish() {
 ========================================= */
 
 function createSnowfall() {
-  const snowfall = document.getElementById("snowfall");
+  const container = document.getElementById("snowfall");
 
-  if (!snowfall) return;
+  if (!container) return;
 
-  snowfall.innerHTML = "";
+  container.innerHTML = "";
 
   for (let i = 0; i < 55; i++) {
     const snowflake = document.createElement("span");
 
     snowflake.className = "snowflake";
 
-    // Small snow particles, not decorative text.
-    snowflake.textContent = "·";
+    snowflake.style.left = `${Math.random() * 100}%`;
+    snowflake.style.animationDuration = `${7 + Math.random() * 10}s`;
+    snowflake.style.animationDelay = `${Math.random() * 10}s`;
+    snowflake.style.opacity = `${0.3 + Math.random() * 0.6}`;
+    snowflake.style.width = `${2 + Math.random() * 4}px`;
+    snowflake.style.height = snowflake.style.width;
 
-    snowflake.style.left =
-      `${Math.random() * 100}%`;
-
-    snowflake.style.animationDuration =
-      `${7 + Math.random() * 12}s`;
-
-    snowflake.style.animationDelay =
-      `${Math.random() * -15}s`;
-
-    snowflake.style.fontSize =
-      `${8 + Math.random() * 8}px`;
-
-    snowflake.style.opacity =
-      `${0.3 + Math.random() * 0.7}`;
-
-    snowfall.appendChild(snowflake);
+    container.appendChild(snowflake);
   }
-}
-
-
-/* =========================================
-   WISH POPUP INTERACTION
-========================================= */
-
-function initializePopup() {
-  if (!wishPopup) return;
-
-  wishPopup.addEventListener("click", event => {
-    if (event.target === wishPopup) {
-      closeWish();
-    }
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeWish();
-    }
-  });
 }
 
 
@@ -567,40 +553,18 @@ function initializePopup() {
    INITIALIZE WEBSITE
 ========================================= */
 
-function initializeChristmasWebsite() {
-  initializeNavigation();
-
+async function initializeWebsite() {
   createSnowfall();
-
-  renderMemories();
-
-  renderWishes();
-
-  initializePopup();
 
   updateMusicButton();
 
-  // Prevent gift video from autoplaying.
-  if (giftVideo) {
-    const video = giftVideo.querySelector("video");
+  await Promise.all([
+    loadMemories(),
+    loadWishes()
+  ]);
 
-    if (video) {
-      video.autoplay = false;
-      video.pause();
-    }
-  }
+  console.log("The Crawfords Christmas website is ready.");
 }
 
 
-/* =========================================
-   START WEBSITE
-========================================= */
-
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    initializeChristmasWebsite
-  );
-} else {
-  initializeChristmasWebsite();
-}
+initializeWebsite();
