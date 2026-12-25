@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#651b24">
 
   <title>A Christmas to Remember — The Crawfords</title>
 
@@ -12,12 +13,20 @@
     content="A little Christmas celebration from our little family to yours."
   >
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <!-- BACKGROUND MUSIC -->
+  <!-- AUDIO -->
   <audio id="backgroundMusic" loop>
     <source src="./xmas%20bg%20sound.mp3" type="audio/mpeg">
   </audio>
@@ -30,16 +39,21 @@
     <source src="./gift%20unwrap.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- SNOWFALL -->
-  <div id="snowfall"></div>
+  <!-- SNOW -->
+  <div id="snowfall" aria-hidden="true"></div>
 
 
   <!-- HEADER -->
   <header class="site-header">
 
     <div class="site-brand">
-      <span class="brand-small">A little Christmas celebration</span>
-      <span class="brand-title">The Crawfords</span>
+      <span class="brand-small">
+        A little Christmas celebration
+      </span>
+
+      <span class="brand-title">
+        The Crawfords
+      </span>
     </div>
 
     <button id="musicToggle" type="button">
@@ -49,11 +63,11 @@
   </header>
 
 
-  <main>
+  <main id="mainContent">
 
-    <!-- =====================================
+    <!-- =================================
          PAGE 1 — CHRISTMAS POST OFFICE
-    ====================================== -->
+    ================================== -->
 
     <section class="page active" id="page1">
 
@@ -71,6 +85,7 @@
           A little letter has travelled all the way
           to find its way into your hands.
         </p>
+
 
         <div class="envelope-scene">
 
@@ -121,9 +136,9 @@
     </section>
 
 
-    <!-- =====================================
-         PAGE 2 — A LETTER FROM OUR HEARTS
-    ====================================== -->
+    <!-- =================================
+         PAGE 2 — CHRISTMAS LETTER
+    ================================== -->
 
     <section class="page" id="page2">
 
@@ -165,6 +180,7 @@
           class="primary-button"
           id="letterNextBtn"
           type="button"
+          disabled
         >
           A Little Surprise Awaits
         </button>
@@ -174,9 +190,9 @@
     </section>
 
 
-    <!-- =====================================
+    <!-- =================================
          PAGE 3 — LITTLE GIFT SHOP
-    ====================================== -->
+    ================================== -->
 
     <section class="page" id="page3">
 
@@ -196,7 +212,7 @@
         </p>
 
 
-        <!-- ORIGINAL CSS GIFT BOX -->
+        <!-- CSS GIFT BOX -->
 
         <button
           class="christmas-gift"
@@ -221,7 +237,7 @@
         </p>
 
 
-        <!-- PNG GIFT REVEAL -->
+        <!-- GIFT PNG -->
 
         <div
           class="gift-surprise hidden"
@@ -254,9 +270,9 @@
     </section>
 
 
-    <!-- =====================================
+    <!-- =================================
          PAGE 4 — CHRISTMAS MEMORY HALL
-    ====================================== -->
+    ================================== -->
 
     <section class="page" id="page4">
 
@@ -277,12 +293,7 @@
         </p>
 
 
-        <!-- MEMORY SUBMISSION FORM -->
-
-        <form
-          class="memory-upload-card"
-          id="memoryForm"
-        >
+        <form class="memory-upload-card" id="memoryForm">
 
           <label for="memoryName">
             Your lovely name
@@ -293,6 +304,7 @@
             id="memoryName"
             name="name"
             placeholder="Write your name..."
+            maxlength="60"
             required
           >
 
@@ -325,12 +337,7 @@
         </form>
 
 
-        <!-- SHARED MEMORY GALLERY -->
-
-        <div
-          class="memory-board"
-          id="memoryBoard"
-        >
+        <div class="memory-board" id="memoryBoard">
 
           <p class="empty-message">
             Our little memory collection is waiting for you...
@@ -352,9 +359,9 @@
     </section>
 
 
-    <!-- =====================================
+    <!-- =================================
          PAGE 5 — CHRISTMAS WISH TREE
-    ====================================== -->
+    ================================== -->
 
     <section class="page" id="page5">
 
@@ -375,8 +382,6 @@
         </p>
 
 
-        <!-- CHRISTMAS TREE -->
-
         <div class="tree-container">
 
           <img
@@ -393,20 +398,12 @@
         </div>
 
 
-        <p
-          class="wish-count"
-          id="wishCount"
-        >
+        <p class="wish-count" id="wishCount">
           A tree waiting to be filled with wishes.
         </p>
 
 
-        <!-- WISH SUBMISSION FORM -->
-
-        <form
-          class="wish-form"
-          id="wishForm"
-        >
+        <form class="wish-form" id="wishForm">
 
           <label for="wishName">
             Your name
@@ -417,6 +414,7 @@
             id="wishName"
             name="name"
             placeholder="Write your name..."
+            maxlength="60"
             required
           >
 
@@ -428,6 +426,7 @@
             id="wishMessage"
             name="message"
             rows="4"
+            maxlength="500"
             placeholder="May this Christmas bring..."
             required
           ></textarea>
@@ -462,9 +461,9 @@
     </section>
 
 
-    <!-- =====================================
+    <!-- =================================
          PAGE 6 — CLOSING
-    ====================================== -->
+    ================================== -->
 
     <section class="page" id="page6">
 
@@ -474,8 +473,6 @@
           Until We Meet Again
         </p>
 
-
-        <!-- FAMILY PHOTO -->
 
         <div class="family-photo-frame">
 
@@ -487,8 +484,6 @@
 
         </div>
 
-
-        <!-- CLOSING MESSAGE -->
 
         <div class="closing-message">
 
@@ -525,9 +520,9 @@
   </main>
 
 
-  <!-- =====================================
-       WISH POPUP
-  ====================================== -->
+  <!-- =================================
+       CHRISTMAS WISH POPUP
+  ================================== -->
 
   <div
     class="wish-popup hidden"
@@ -565,9 +560,9 @@
   </div>
 
 
-  <!-- =====================================
+  <!-- =================================
        PAGE NAVIGATION
-  ====================================== -->
+  ================================== -->
 
   <nav
     class="page-navigation"
@@ -576,53 +571,53 @@
 
     <button
       class="nav-dot active"
-      data-page="1"
       type="button"
+      data-page="1"
       aria-label="Page 1"
     ></button>
 
     <button
       class="nav-dot"
-      data-page="2"
       type="button"
+      data-page="2"
       aria-label="Page 2"
     ></button>
 
     <button
       class="nav-dot"
-      data-page="3"
       type="button"
+      data-page="3"
       aria-label="Page 3"
     ></button>
 
     <button
       class="nav-dot"
-      data-page="4"
       type="button"
+      data-page="4"
       aria-label="Page 4"
     ></button>
 
     <button
       class="nav-dot"
-      data-page="5"
       type="button"
+      data-page="5"
       aria-label="Page 5"
     ></button>
 
     <button
       class="nav-dot"
-      data-page="6"
       type="button"
+      data-page="6"
       aria-label="Page 6"
     ></button>
 
   </nav>
 
 
-  <!-- SUPABASE LIBRARY -->
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- WEBSITE JAVASCRIPT -->
+  <!-- MAIN JAVASCRIPT -->
   <script src="./script.js"></script>
 
 </body>
