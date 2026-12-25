@@ -1,0 +1,177 @@
+
+@font-face {
+  font-family: 'Miss Fajardose';
+  src: url('MissFajardose-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-display: swap;
+}
+
+:root {
+  --evergreen: #1f3b2e;
+  --cranberry: #7a1f2b;
+  --vanilla: #f2e4d1;
+  --cinnamon: #8b4e2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--vanilla);
+  color: var(--evergreen);
+  font-family: Georgia, serif;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 55px 24px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--vanilla);
+}
+
+.page.active {
+  display: flex;
+  animation: pageAppear 0.8s ease;
+}
+
+@keyframes pageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-family: 'Miss Fajardose', cursive;
+  font-size: clamp(65px, 12vw, 115px);
+  font-weight: normal;
+  color: var(--cranberry);
+  margin: 20px 0;
+}
+
+h2 {
+  font-family: 'Miss Fajardose', cursive;
+  font-size: clamp(40px, 8vw, 65px);
+  font-weight: normal;
+}
+
+p {
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cinnamon);
+}
+
+button {
+  margin: 25px 0;
+  padding: 14px 28px;
+  border: 1px solid var(--evergreen);
+  border-radius: 2px;
+  background: var(--evergreen);
+  color: var(--vanilla);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: var(--cranberry);
+  border-color: var(--cranberry);
+  transform: translateY(-3px);
+}
+
+.letter {
+  max-width: 650px;
+  width: 100%;
+  padding: 45px 30px;
+  margin: 25px auto;
+  background: #fff9ef;
+  border: 1px solid #d7bda0;
+  box-shadow: 0 8px 25px rgba(70, 45, 25, 0.08);
+}
+
+.gift-box {
+  margin: 30px;
+  padding: 45px;
+  background: var(--cranberry);
+  color: var(--vanilla);
+  cursor: pointer;
+  font-size: 65px;
+  border: 5px solid #a45a43;
+  transition: 0.3s ease;
+}
+
+.gift-box:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.gift-box p {
+  font-size: 14px;
+}
+
+video {
+  width: min(100%, 650px);
+  margin: 25px auto;
+  border: 5px solid #fff9ef;
+}
+
+textarea {
+  width: min(100%, 450px);
+  min-height: 120px;
+  padding: 18px;
+  margin: 20px;
+  background: #fff9ef;
+  border: 1px solid #c5a78b;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  resize: vertical;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  margin: 25px;
+}
+
+.family-photo {
+  width: min(85%, 450px);
+  max-height: 500px;
+  object-fit: contain;
+  padding: 10px;
+  background: #fff9ef;
+  border: 1px solid #c5a78b;
+  box-shadow: 0 8px 25px rgba(70, 45, 25, 0.12);
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 35px 20px;
+  }
+
+  .letter {
+    padding: 30px 20px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
