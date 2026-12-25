@@ -1,80 +1,92 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#681820">
-  <meta name="description" content="A little Christmas celebration from the Crawfords, with love.">
 
-  <title>A Christmas to Remember — The Crawfords</title>
+  <meta
+    name="description"
+    content="A little Christmas celebration from The Crawfords."
+  >
+
+  <title>A Christmas to Remember | The Crawfords</title>
 
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <!-- CHRISTMAS ATMOSPHERE -->
-  <div id="snowfall" aria-hidden="true"></div>
-  <div id="ambientLights" aria-hidden="true"></div>
+  <!-- BACKGROUND ATMOSPHERE -->
 
-  <!-- AUDIO -->
-  <audio id="backgroundMusic" loop preload="none">
-    <source src="./xmas%20bg%20sound.mp3" type="audio/mpeg">
-  </audio>
-
-  <audio id="giftSound" preload="none">
-    <source src="./gift%20unwrap.mp3" type="audio/mpeg">
-  </audio>
-
-  <audio id="flipSound" preload="none">
-    <source src="./Flip%20Sound%20Effect.mp3" type="audio/mpeg">
-  </audio>
-
+  <div id="snowfall"></div>
 
   <!-- HEADER -->
+
   <header class="site-header">
 
     <div class="site-brand">
-      <span class="brand-small">A LITTLE CHRISTMAS CELEBRATION</span>
+      <span class="brand-small">A little Christmas celebration</span>
       <span class="brand-title">The Crawfords</span>
     </div>
 
     <button
-      class="music-toggle"
       id="musicToggle"
       type="button"
       onclick="toggleMusic()"
-      aria-label="Toggle Christmas music"
     >
-      ♫ <span>Music</span>
+      Music off
     </button>
 
   </header>
 
 
+  <!-- AUDIO -->
+
+  <audio
+    id="backgroundMusic"
+    src="./xmas%20bg%20sound.mp3"
+    loop
+    preload="auto"
+  ></audio>
+
+  <audio
+    id="giftSound"
+    src="./gift%20unwrap.mp3"
+    preload="auto"
+  ></audio>
+
+  <audio
+    id="flipSound"
+    src="./Flip%20Sound%20Effect.mp3"
+    preload="auto"
+  ></audio>
+
+
   <main>
 
-    <!-- ==================================
+    <!-- =====================================
          PAGE 1 — CHRISTMAS POST OFFICE
-    =================================== -->
+    ====================================== -->
 
     <section class="page active" id="page1">
 
-      <div class="page-content post-office-content">
+      <div class="page-content">
 
-        <p class="eyebrow">✧ The Christmas Post Office ✧</p>
+        <p class="eyebrow">
+          The Christmas Post Office
+        </p>
 
         <h1 class="main-title">
           You've Got a<br>
           Christmas Letter!
         </h1>
 
-        <p class="page-description">
-          A little something special has made its way to you.
-          Come closer, there's a letter waiting.
+        <p class="section-description">
+          A little something has arrived, especially for you.
+          Open it and see what's waiting inside.
         </p>
-
 
         <div class="post-office-scene">
 
@@ -87,8 +99,11 @@
               <div class="envelope-letter">
 
                 <div class="letter-preview">
+
                   <p>A little Christmas note</p>
-                  <span>For you, with love ♡</span>
+
+                  <span>For you, with love</span>
+
                 </div>
 
               </div>
@@ -102,9 +117,9 @@
                 id="waxSeal"
                 type="button"
                 onclick="openLetter()"
-                aria-label="Open the Christmas envelope"
+                aria-label="Open Christmas letter"
               >
-                ✧
+                C
               </button>
 
             </div>
@@ -113,9 +128,8 @@
 
         </div>
 
-
-        <p class="envelope-hint" id="envelopeHint">
-          tap the little wax seal to open your letter
+        <p id="envelopeHint">
+          Click the wax seal to open your letter.
         </p>
 
         <button
@@ -125,7 +139,7 @@
           onclick="nextPage(2)"
           hidden
         >
-          Read your letter <span>↗</span>
+          Read your letter
         </button>
 
       </div>
@@ -133,64 +147,59 @@
     </section>
 
 
-
-    <!-- ==================================
-         PAGE 2 — CHRISTMAS LETTER
-    =================================== -->
+    <!-- =====================================
+         PAGE 2 — A LETTER FROM OUR HEARTS
+    ====================================== -->
 
     <section class="page" id="page2">
 
-      <div class="page-content letter-content">
+      <div class="page-content">
 
-        <p class="eyebrow">✧ A Letter from Our Little Hearts ✧</p>
+        <p class="eyebrow">
+          A Letter from Our Little Hearts
+        </p>
 
-        <h2 class="section-title">A Christmas Wish for You</h2>
-
+        <h2 class="section-title">
+          A Christmas Note for You
+        </h2>
 
         <article class="letter-paper">
 
-          <div class="letter-decoration">✳</div>
-
-          <p class="letter-greeting">Dearest you,</p>
-
-          <div class="letter-body">
-
-            <p>
-              From our little family to yours, may this christmas
-              bring a heartful of laughter, the loveliest little
-              surprises, and countless reasons to cherish the
-              magic in ordinary days. may your home be aglow
-              with warmth, your hearts be wrapped in love, and
-              your days be adorned with merry little moments
-              worth keeping close long after the christmas bells
-              have fallen silent.
-            </p>
-
-            <p>
-              may the season be gentle with you, bring blessings
-              in the sweetest disguises, and leave a little extra
-              sparkle in everything you do. wishing you a yuletide
-              filled with fond embraces, happy hearts, and all
-              the beautiful things you deserve.
-            </p>
-
-          </div>
-
-          <p class="letter-signoff">
-            with a sleighful of love and the warmest christmas cuddles,
+          <p>
+            From our little family to yours, may this christmas
+            bring a heartful of laughter, the loveliest little
+            surprises, and countless reasons to cherish the magic
+            in ordinary days. may your home be aglow with warmth,
+            your hearts be wrapped in love, and your days be
+            adorned with merry little moments worth keeping close
+            long after the christmas bells have fallen silent.
           </p>
 
-          <p class="letter-signature">the crawfords. ♡</p>
+          <p>
+            may the season be gentle with you, bring blessings
+            in the sweetest disguises, and leave a little extra
+            sparkle in everything you do. wishing you a yuletide
+            filled with fond embraces, happy hearts, and all the
+            beautiful things you deserve.
+          </p>
+
+          <p>
+            with a sleighful of love and the warmest christmas
+            cuddles,
+          </p>
+
+          <p class="letter-signature">
+            The Crawfords ♡
+          </p>
 
         </article>
-
 
         <button
           class="primary-button"
           type="button"
           onclick="nextPage(3)"
         >
-          There's more! <span>↗</span>
+          Continue
         </button>
 
       </div>
@@ -198,24 +207,26 @@
     </section>
 
 
-
-    <!-- ==================================
+    <!-- =====================================
          PAGE 3 — LITTLE GIFT SHOP
-    =================================== -->
+    ====================================== -->
 
     <section class="page" id="page3">
 
-      <div class="page-content gift-content">
+      <div class="page-content">
 
-        <p class="eyebrow">✧ The Little Gift Shop ✧</p>
-
-        <h2 class="section-title">A Little Present for You</h2>
-
-        <p class="page-description">
-          Every little gift comes with a whole lot of love.
-          Go on, unwrap this one!
+        <p class="eyebrow">
+          A Little Something for You
         </p>
 
+        <h2 class="section-title">
+          The Little Gift Shop
+        </h2>
+
+        <p class="section-description">
+          We saved a little surprise just for you.
+          Go ahead and unwrap it.
+        </p>
 
         <div class="gift-scene">
 
@@ -224,51 +235,48 @@
             id="christmasGift"
             type="button"
             onclick="openGift()"
-            aria-label="Unwrap your Christmas gift"
+            aria-label="Unwrap Christmas gift"
           >
-
-            <span class="gift-bow">✧</span>
 
             <span class="gift-lid"></span>
 
-            <span class="gift-box">
-              <span class="gift-ribbon"></span>
-            </span>
+            <span class="gift-box"></span>
+
+            <span class="gift-ribbon"></span>
+
+            <span class="gift-bow"></span>
 
           </button>
 
         </div>
 
-
-        <p class="gift-hint" id="giftHint">
-          a little surprise is tucked inside...
+        <p id="giftHint" class="small-note">
+          A little gift is waiting to be unwrapped.
         </p>
 
-
-        <div class="gift-video-wrap" id="giftVideo" hidden>
-
-          <p class="video-caption">
-            A little Christmas something, just for you ♡
-          </p>
+        <div id="giftVideo" hidden>
 
           <video
             controls
             playsinline
             preload="metadata"
           >
-            <source src="./gift%20video.mp4" type="video/mp4">
+            <source
+              src="./gift%20video.mp4"
+              type="video/mp4"
+            >
+
             Your browser does not support this video.
           </video>
 
         </div>
 
-
         <button
-          class="secondary-button"
+          class="primary-button"
           type="button"
           onclick="nextPage(4)"
         >
-          Visit the memory hall <span>↗</span>
+          Continue
         </button>
 
       </div>
@@ -276,80 +284,69 @@
     </section>
 
 
-
-    <!-- ==================================
+    <!-- =====================================
          PAGE 4 — CHRISTMAS MEMORY HALL
-    =================================== -->
+    ====================================== -->
 
     <section class="page" id="page4">
 
-      <div class="page-content memory-content">
+      <div class="page-content">
 
-        <p class="eyebrow">✧ The Christmas Memory Hall ✧</p>
-
-        <h2 class="section-title">Little Moments, Forever Kept</h2>
-
-        <p class="page-description">
-          Christmas is made of little moments worth remembering.
-          Leave a photograph here and make this little hall merrier.
+        <p class="eyebrow">
+          Little Moments, Forever Treasured
         </p>
 
+        <h2 class="section-title">
+          Christmas Memory Hall
+        </h2>
 
-        <div class="memory-board" id="memoryBoard">
+        <p class="section-description">
+          Every Christmas holds a memory worth keeping.
+          Leave a little piece of yours here.
+        </p>
 
-          <div class="memory-empty">
-            <span>✧</span>
-            <p>Our little memory wall awaits...</p>
-          </div>
-
-        </div>
-
-
-        <div class="memory-upload">
-
-          <label for="photoName">Your name</label>
+        <div class="memory-upload-panel">
 
           <input
+            class="upload-field"
             type="text"
             id="photoName"
-            placeholder="Write your name..."
+            placeholder="Your name"
             maxlength="40"
           >
 
-
-          <label for="photoUpload">
-            Choose your Christmas photograph
-          </label>
-
           <input
+            class="upload-field"
             type="file"
             id="photoUpload"
             accept="image/*"
           >
-
 
           <button
             class="primary-button"
             type="button"
             onclick="uploadMemory()"
           >
-            Add to our memory hall <span>↗</span>
+            Add your memory
           </button>
 
         </div>
 
+        <div
+          class="memory-board"
+          id="memoryBoard"
+        ></div>
 
         <p class="small-note">
-          Photos are currently saved in this browser only.
+          A little collection of Christmas memories.
         </p>
 
-
         <button
-          class="secondary-button"
+          class="primary-button"
           type="button"
           onclick="nextPage(5)"
         >
-          Make a Christmas wish <span>↗</span>
+          Continue
         </button>
 
       </div>
@@ -357,123 +354,82 @@
     </section>
 
 
-
-    <!-- ==================================
+    <!-- =====================================
          PAGE 5 — CHRISTMAS WISH TREE
-    =================================== -->
+    ====================================== -->
 
     <section class="page" id="page5">
 
-      <div class="page-content wish-content">
+      <div class="page-content">
 
-        <p class="eyebrow">✧ The Christmas Wish Tree ✧</p>
-
-        <h2 class="section-title">A Wish Among the Stars</h2>
-
-        <p class="page-description">
-          A little wish, a little hope, a little Christmas magic.
-          Hang your wish upon our tree!
+        <p class="eyebrow">
+          Wishes Made with Love
         </p>
 
+        <h2 class="section-title">
+          Our Christmas Wish Tree
+        </h2>
 
-        <div class="wish-tree-scene">
+        <p class="section-description">
+          Leave a little wish upon our tree.
+          May it find its way to something beautiful.
+        </p>
 
-          <div class="tree-container">
+        <div class="tree-container">
 
-            <!-- ACTUAL TREE IMAGE FROM GITHUB -->
-            <img
-              src="./christmas%20tree.PNG"
-              alt="Our Christmas wish tree"
-              class="tree-art"
-              id="treeArt"
-            >
+          <img
+            src="./christmas%20tree.PNG"
+            alt="Christmas tree illustration"
+            class="tree-art"
+            id="treeArt"
+          >
 
-            <!-- CLICKABLE WISH ORNAMENTS -->
-            <div
-              class="ornament-board"
-              id="ornamentBoard"
-            ></div>
-
-          </div>
+          <div
+            class="ornament-board"
+            id="ornamentBoard"
+          ></div>
 
         </div>
 
-
-        <p class="wish-count" id="wishCount">
-          ✧ 0 wishes on our tree
+        <p id="wishCount" class="small-note">
+          Leave the first wish on our tree.
         </p>
 
-
-        <div class="wish-form">
-
-          <label for="wishName">Your name</label>
+        <form
+          class="wish-form"
+          onsubmit="event.preventDefault(); submitWish();"
+        >
 
           <input
             type="text"
             id="wishName"
-            placeholder="Who is making a wish?"
-            maxlength="40"
+            placeholder="Your name"
+            maxlength="24"
+            required
           >
-
-
-          <label for="wish">Your Christmas wish</label>
 
           <textarea
             id="wish"
-            placeholder="If Christmas could grant you one little wish..."
-            rows="4"
+            placeholder="Write your Christmas wish..."
             maxlength="300"
+            required
           ></textarea>
-
 
           <button
             class="primary-button"
-            type="button"
-            onclick="submitWish()"
+            type="submit"
           >
-            Hang my wish <span>✧</span>
+            Hang your wish
           </button>
 
-        </div>
-
-
-        <!-- WISH POPUP -->
-
-        <div class="wish-popup" id="wishPopup" hidden>
-
-          <div class="wish-popup-card">
-
-            <button
-              class="popup-close"
-              type="button"
-              onclick="closeWish()"
-              aria-label="Close wish"
-            >
-              ×
-            </button>
-
-            <p class="eyebrow">✧ A Little Christmas Wish ✧</p>
-
-            <h3 id="popupName"></h3>
-
-            <p id="popupMessage"></p>
-
-          </div>
-
-        </div>
-
-
-        <p class="small-note">
-          Wishes are currently saved in this browser only.
-        </p>
-
+        </form>
 
         <button
-          class="secondary-button"
+          class="primary-button"
           type="button"
           onclick="nextPage(6)"
         >
-          One last little thing <span>↗</span>
+          One last thing
         </button>
 
       </div>
@@ -481,19 +437,47 @@
     </section>
 
 
+    <!-- =====================================
+         WISH POPUP
+    ====================================== -->
 
-    <!-- ==================================
+    <div id="wishPopup" hidden>
+
+      <div class="wish-popup-card">
+
+        <button
+          class="close-wish"
+          type="button"
+          onclick="closeWish()"
+          aria-label="Close wish"
+        >
+          ×
+        </button>
+
+        <p class="eyebrow">
+          A Christmas Wish
+        </p>
+
+        <h3 id="popupName"></h3>
+
+        <p id="popupMessage"></p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================
          PAGE 6 — CLOSING
-    =================================== -->
+    ====================================== -->
 
     <section class="page" id="page6">
 
       <div class="page-content closing-content">
 
-        <p class="eyebrow">✧ With Love, from Our Little Family ✧</p>
-
-        <h2 class="section-title">Until the Next Christmas</h2>
-
+        <p class="eyebrow">
+          Until We Meet Again
+        </p>
 
         <div class="family-photo-frame">
 
@@ -506,13 +490,12 @@
 
         </div>
 
-
         <div class="closing-message">
 
           <p>
-            May the warmth of this little Christmas stay with you
-            long after the decorations come down and the last
-            carol fades away.
+            May the warmth of this little Christmas stay with
+            you long after the decorations come down and the
+            last carol fades away.
           </p>
 
           <p>
@@ -521,27 +504,19 @@
             Christmas cuddles!
           </p>
 
-          <p class="closing-signature">
+          <p class="closing-signoff">
             with all our love,
           </p>
 
-          <h3>The Crawfords ♡</h3>
+          <h3 class="closing-signature">
+            The Crawfords ♡
+          </h3>
 
         </div>
-
 
         <p class="final-greeting">
           Merry Christmas &amp; Happy Holidays!
         </p>
-
-
-        <button
-          class="secondary-button"
-          type="button"
-          onclick="nextPage(1)"
-        >
-          Visit again <span>↻</span>
-        </button>
 
       </div>
 
@@ -550,50 +525,47 @@
   </main>
 
 
-
-  <!-- ==================================
-       PAGE NAVIGATION
-  =================================== -->
+  <!-- PAGE NAVIGATION -->
 
   <nav class="page-navigation" aria-label="Page navigation">
 
     <button
-      class="page-dot active"
+      class="nav-dot active"
       type="button"
       data-page="1"
       aria-label="Page 1"
     ></button>
 
     <button
-      class="page-dot"
+      class="nav-dot"
       type="button"
       data-page="2"
       aria-label="Page 2"
     ></button>
 
     <button
-      class="page-dot"
+      class="nav-dot"
       type="button"
       data-page="3"
       aria-label="Page 3"
     ></button>
 
     <button
-      class="page-dot"
+      class="nav-dot"
       type="button"
       data-page="4"
       aria-label="Page 4"
     ></button>
 
     <button
-      class="page-dot"
+      class="nav-dot"
       type="button"
       data-page="5"
       aria-label="Page 5"
     ></button>
 
     <button
-      class="page-dot"
+      class="nav-dot"
       type="button"
       data-page="6"
       aria-label="Page 6"
@@ -602,17 +574,8 @@
   </nav>
 
 
-
-  <!-- FOOTER -->
-
-  <footer class="site-footer">
-    <p>
-      made with love, a little sparkle &amp; plenty of christmas cheer. ♡
-    </p>
-  </footer>
-
-
   <!-- JAVASCRIPT -->
+
   <script src="./script.js"></script>
 
 </body>
