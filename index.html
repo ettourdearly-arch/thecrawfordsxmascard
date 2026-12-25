@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#173b2b">
   <meta name="description" content="A little Christmas celebration from The Crawfords.">
 
@@ -12,18 +11,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <!-- Snowfall decoration -->
+  <!-- Snowfall -->
   <div id="snowfall" aria-hidden="true"></div>
+
 
   <!-- Header -->
   <header class="site-header">
+
     <div class="site-brand">
       <span class="brand-small">A little Christmas celebration</span>
       <span class="brand-title">The Crawfords</span>
@@ -37,12 +42,16 @@
     >
       Music off
     </button>
+
   </header>
 
 
   <main>
 
-    <!-- PAGE 1: CHRISTMAS POST OFFICE -->
+    <!-- =================================
+         PAGE 1 — CHRISTMAS POST OFFICE
+    ================================== -->
+
     <section class="page active" id="page1">
 
       <div class="page-content post-office-content">
@@ -58,17 +67,19 @@
           A little something special has arrived for you.
         </p>
 
-        <div class="envelope-scene" id="envelopeScene">
+        <div class="envelope-scene">
 
           <div class="envelope">
 
             <div class="envelope-back"></div>
 
             <div class="envelope-letter">
+
               <div class="letter-preview">
                 <span>A little Christmas note</span>
                 <strong>With love, The Crawfords</strong>
               </div>
+
             </div>
 
             <div class="envelope-front"></div>
@@ -103,15 +114,21 @@
         </button>
 
       </div>
+
     </section>
 
 
-    <!-- PAGE 2: A LETTER FROM OUR LITTLE HEARTS -->
+    <!-- =================================
+         PAGE 2 — CHRISTMAS LETTER
+    ================================== -->
+
     <section class="page" id="page2">
 
       <div class="page-content letter-content">
 
-        <p class="eyebrow">A Letter from Our Little Hearts</p>
+        <p class="eyebrow">
+          A Letter from Our Little Hearts
+        </p>
 
         <h2 class="section-title handwritten-title">
           A Christmas Note for You
@@ -129,8 +146,8 @@
               with a sleighful of love and the warmest christmas cuddles,
             </p>
 
-            <p class="letter-signature">
-              The Crawfords ♡
+            <p class="letter-signature typewriter-line">
+              The Crawfords.
             </p>
 
           </div>
@@ -146,15 +163,21 @@
         </button>
 
       </div>
+
     </section>
 
 
-    <!-- PAGE 3: LITTLE GIFT SHOP -->
+    <!-- =================================
+         PAGE 3 — LITTLE GIFT SHOP
+    ================================== -->
+
     <section class="page" id="page3">
 
       <div class="page-content gift-content">
 
-        <p class="eyebrow">A Little Something for You</p>
+        <p class="eyebrow">
+          A Little Something for You
+        </p>
 
         <h2 class="section-title handwritten-title">
           The Little Gift Shop
@@ -171,10 +194,12 @@
           onclick="openGift()"
           aria-label="Unwrap the Christmas gift"
         >
+
           <span class="gift-lid"></span>
           <span class="gift-box"></span>
           <span class="gift-ribbon"></span>
           <span class="gift-bow"></span>
+
         </button>
 
         <p class="gift-hint" id="giftHint">
@@ -186,11 +211,15 @@
           <video
             controls
             playsinline
-            preload="metadata"
-            poster="./main%20bg.JPEG"
+            preload="auto"
           >
-            <source src="./gift%20video.mp4" type="video/mp4">
+            <source
+              src="./gift%20video.mp4"
+              type="video/mp4"
+            >
+
             Your browser does not support the video element.
+
           </video>
 
         </div>
@@ -204,15 +233,21 @@
         </button>
 
       </div>
+
     </section>
 
 
-    <!-- PAGE 4: CHRISTMAS MEMORY HALL -->
+    <!-- =================================
+         PAGE 4 — MEMORY HALL
+    ================================== -->
+
     <section class="page" id="page4">
 
       <div class="page-content memory-content">
 
-        <p class="eyebrow">Little Moments, Kept Forever</p>
+        <p class="eyebrow">
+          Little Moments, Kept Forever
+        </p>
 
         <h2 class="section-title handwritten-title">
           Christmas Memory Hall
@@ -225,19 +260,27 @@
 
         <div class="memory-upload-card">
 
-          <label for="photoName">Your name</label>
+          <label for="photoName">
+            Your name
+          </label>
+
           <input
             type="text"
             id="photoName"
             placeholder="Write your name..."
             maxlength="40"
+            required
           >
 
-          <label for="photoUpload">Your Christmas photograph</label>
+          <label for="photoUpload">
+            Your Christmas photograph
+          </label>
+
           <input
             type="file"
             id="photoUpload"
             accept="image/jpeg,image/png,image/webp"
+            required
           >
 
           <button
@@ -248,7 +291,11 @@
             Add to Memory Hall
           </button>
 
-          <p id="memoryStatus" class="form-status" aria-live="polite"></p>
+          <p
+            id="memoryStatus"
+            class="form-status"
+            aria-live="polite"
+          ></p>
 
         </div>
 
@@ -257,7 +304,7 @@
           id="memoryBoard"
           aria-live="polite"
         >
-          <!-- Shared memories will appear here -->
+          <!-- Visitor memories appear here -->
         </div>
 
         <button
@@ -269,15 +316,21 @@
         </button>
 
       </div>
+
     </section>
 
 
-    <!-- PAGE 5: CHRISTMAS WISH TREE -->
+    <!-- =================================
+         PAGE 5 — CHRISTMAS WISH TREE
+    ================================== -->
+
     <section class="page" id="page5">
 
       <div class="page-content wish-content">
 
-        <p class="eyebrow">A Wish for the Season</p>
+        <p class="eyebrow">
+          A Wish for the Season
+        </p>
 
         <h2 class="section-title handwritten-title">
           The Christmas Wish Tree
@@ -301,12 +354,15 @@
             class="ornament-board"
             id="ornamentBoard"
           >
-            <!-- Shared wish ornaments will appear here -->
+            <!-- Visitor wishes appear as ornaments -->
           </div>
 
         </div>
 
-        <p class="wish-count" id="wishCount">
+        <p
+          class="wish-count"
+          id="wishCount"
+        >
           A tree waiting for its first little wish.
         </p>
 
@@ -316,7 +372,10 @@
           onsubmit="submitWish(); return false;"
         >
 
-          <label for="wishName">Your name</label>
+          <label for="wishName">
+            Your name
+          </label>
+
           <input
             type="text"
             id="wishName"
@@ -325,7 +384,10 @@
             required
           >
 
-          <label for="wish">Your Christmas wish</label>
+          <label for="wish">
+            Your Christmas wish
+          </label>
+
           <textarea
             id="wish"
             placeholder="A little wish for this Christmas..."
@@ -334,11 +396,18 @@
             required
           ></textarea>
 
-          <button class="primary-button" type="submit">
+          <button
+            class="primary-button"
+            type="submit"
+          >
             Hang my wish
           </button>
 
-          <p id="wishStatus" class="form-status" aria-live="polite"></p>
+          <p
+            id="wishStatus"
+            class="form-status"
+            aria-live="polite"
+          ></p>
 
         </form>
 
@@ -351,10 +420,14 @@
         </button>
 
       </div>
+
     </section>
 
 
-    <!-- PAGE 6: CLOSING -->
+    <!-- =================================
+         PAGE 6 — CLOSING
+    ================================== -->
+
     <section class="page" id="page6">
 
       <div class="page-content closing-content">
@@ -399,12 +472,16 @@
         </p>
 
       </div>
+
     </section>
 
   </main>
 
 
-  <!-- WISH POPUP -->
+  <!-- =================================
+       WISH POPUP
+  ================================== -->
+
   <div
     class="wish-popup hidden"
     id="wishPopup"
@@ -424,42 +501,63 @@
         ×
       </button>
 
-      <p class="eyebrow">A Little Christmas Wish</p>
+      <p class="eyebrow">
+        A Little Christmas Wish
+      </p>
 
       <h3 id="popupName"></h3>
 
       <p id="popupMessage"></p>
 
     </div>
+
   </div>
 
 
-  <!-- AUDIO -->
+  <!-- =================================
+       AUDIO
+  ================================== -->
+
   <audio
     id="backgroundMusic"
     loop
     preload="none"
   >
-    <source src="./xmas%20bg%20sound.mp3" type="audio/mpeg">
+    <source
+      src="./xmas%20bg%20sound.mp3"
+      type="audio/mpeg"
+    >
   </audio>
 
   <audio
     id="giftSound"
     preload="auto"
   >
-    <source src="./gift%20unwrap.mp3" type="audio/mpeg">
+    <source
+      src="./gift%20unwrap.mp3"
+      type="audio/mpeg"
+    >
   </audio>
 
   <audio
     id="flipSound"
     preload="auto"
   >
-    <source src="./Flip%20Sound%20Effect.mp3" type="audio/mpeg">
+    <source
+      src="./Flip%20Sound%20Effect.mp3"
+      type="audio/mpeg"
+    >
   </audio>
 
 
-  <!-- PAGE NAVIGATION -->
-  <nav class="page-navigation" aria-label="Page navigation">
+  <!-- =================================
+       PAGE NAVIGATION
+  ================================== -->
+
+  <nav
+    class="page-navigation"
+    aria-label="Page navigation"
+  >
 
     <button
       class="nav-dot active"
@@ -512,10 +610,10 @@
   </nav>
 
 
-  <!-- Supabase -->
+  <!-- Supabase JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Website scripts -->
+  <!-- Website JavaScript -->
   <script src="./script.js"></script>
 
 </body>
