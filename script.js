@@ -43,6 +43,20 @@ const musicToggle =
 let currentPage = 1;
 let musicStarted = false;
 
+// PERSONALIZED RECIPIENT NAME
+const recipientName = document.getElementById("recipientName");
+
+const recipient = new URLSearchParams(
+  window.location.search
+).get("to");
+
+if (recipient && recipient.trim()) {
+  const formattedName = recipient
+    .trim()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+
+  recipientName.textContent = `To ${formattedName},`;
+}
 
 /* ==================================================
    03. AUDIO FUNCTIONS
