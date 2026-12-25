@@ -30,28 +30,46 @@ html {
 }
 
 body {
-  margin: 0;
+  position: relative;
   min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(255,255,255,.8), transparent 35%),
-    radial-gradient(ellipse at 85% 75%, rgba(201,166,107,.2), transparent 40%),
-    linear-gradient(145deg, #e6d8c2, #f6ead8 45%, #d8dfd0);
-  overflow-x: hidden;
+
+  /* YOUR CHRISTMAS BACKGROUND */
+  background-color: #17291f;
+  background-image:
+    linear-gradient(
+      rgba(15, 31, 23, .38),
+      rgba(15, 31, 23, .38)
+    ),
+    url("main bg.png");
+
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
+
+/* SOFT TEXTURE */
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  opacity: .22;
-  z-index: -1;
   background-image:
-    radial-gradient(#8b765b 0.6px, transparent 0.6px);
+    radial-gradient(
+      rgba(255,255,255,.12) .7px,
+      transparent .7px
+    );
   background-size: 7px 7px;
+  opacity: .25;
 }
+
+/* HEADER */
 
 .site-header {
   position: relative;
@@ -59,16 +77,17 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 7%;
+  padding: 17px 7%;
   color: var(--cream);
-  background: var(--evergreen);
-  border-bottom: 3px solid var(--gold);
-  box-shadow: 0 4px 18px rgba(20, 41, 31, .2);
+  background: rgba(20, 41, 31, .88);
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  backdrop-filter: blur(8px);
 }
 
 .site-brand {
   font-family: "Miss Fajardose", cursive;
-  font-size: 35px;
+  font-size: 38px;
   letter-spacing: 1px;
 }
 
@@ -90,17 +109,21 @@ body::before {
   transform: rotate(15deg);
 }
 
+/* MAIN AND PAGE LAYOUT */
+
 main {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 80vh;
-  padding: 35px 18px 85px;
+  padding: 45px 18px 100px;
 }
 
 .page {
   display: none;
   width: min(850px, 100%);
   margin: 0 auto;
-  padding: 48px 35px;
+  padding: 45px 35px;
   text-align: center;
   animation: pageArrival .8s ease both;
 }
@@ -114,19 +137,11 @@ main {
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.eyebrow {
-  margin: 0 0 15px;
-  color: var(--cranberry);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  line-height: 1.8;
 }
 
 .page h1 {
@@ -146,6 +161,15 @@ main {
 }
 
 .page p {
+  line-height: 1.8;
+}
+
+.eyebrow {
+  margin: 0 0 15px;
+  color: var(--cranberry);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
   line-height: 1.8;
 }
 
@@ -170,7 +194,7 @@ main {
   color: var(--cranberry);
 }
 
-/* CHRISTMAS ENVELOPE */
+/* ENVELOPE SCENE */
 
 .post-office-scene {
   display: flex;
@@ -191,7 +215,7 @@ main {
   height: 190px;
   margin-top: 25px;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 15px 13px rgba(49, 35, 24, .2));
+  filter: drop-shadow(0 15px 13px rgba(0,0,0,.25));
 }
 
 .envelope-back {
@@ -208,7 +232,13 @@ main {
   inset: 0;
   z-index: 3;
   background: #ead4b5;
-  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    50% 58%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
   border-radius: 4px;
 }
 
@@ -216,7 +246,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(139, 78, 47, .35);
+  border: 1px solid rgba(139,78,47,.35);
 }
 
 .envelope-flap {
@@ -247,10 +277,10 @@ main {
 }
 
 .envelope-letter p {
+  margin: 10px 0;
   color: var(--cranberry);
   font-family: "Miss Fajardose", cursive;
   font-size: 32px;
-  margin: 10px 0;
 }
 
 .envelope-letter strong {
@@ -296,7 +326,7 @@ main {
 }
 
 .envelope-hint {
-  color: var(--cinnamon);
+  color: var(--cream);
   font-size: 12px;
   font-style: italic;
 }
@@ -322,10 +352,10 @@ main {
   color: var(--evergreen);
   background: var(--gold);
   transform: translateY(-3px);
-  box-shadow: 0 7px 15px rgba(31, 59, 46, .15);
+  box-shadow: 0 7px 15px rgba(31,59,46,.2);
 }
 
-/* LETTER */
+/* LETTER PAPER */
 
 .letter-paper {
   position: relative;
@@ -334,27 +364,27 @@ main {
   padding: 45px 55px;
   text-align: left;
   background:
-    radial-gradient(ellipse at top left, rgba(255,255,255,.7), transparent 50%),
+    radial-gradient(
+      ellipse at top left,
+      rgba(255,255,255,.7),
+      transparent 50%
+    ),
     #f5e8d3;
   border: 1px solid #c9a66b;
-  box-shadow: 0 12px 35px rgba(67, 47, 29, .13);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
 }
 
 .letter-paper::before {
   content: "";
   position: absolute;
   inset: 9px;
-  border: 1px solid rgba(139, 78, 47, .25);
+  border: 1px solid rgba(139,78,47,.25);
   pointer-events: none;
 }
 
 .letter-paper h1 {
   font-size: 65px;
   text-align: center;
-}
-
-.letter-paper h2 {
-  margin: 20px 0;
 }
 
 .letter-content {
@@ -396,8 +426,8 @@ main {
   border: 2px solid var(--gold);
   border-radius: 8px;
   color: white;
-  background: linear-gradient(145deg, #9a3540, #681b27);
-  box-shadow: 0 15px 25px rgba(55, 25, 20, .2);
+  background: linear-gradient(145deg,#9a3540,#681b27);
+  box-shadow: 0 15px 25px rgba(0,0,0,.25);
   cursor: pointer;
   transition: transform .4s ease;
 }
@@ -426,7 +456,7 @@ main {
 }
 
 @keyframes giftWiggle {
-  0%, 100% { transform: rotate(0); }
+  0%,100% { transform: rotate(0); }
   25% { transform: rotate(-5deg); }
   75% { transform: rotate(5deg); }
 }
@@ -441,7 +471,7 @@ main {
   padding: 25px;
   background: var(--cream);
   border: 5px double var(--gold);
-  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
 }
 
 .video-paper video {
@@ -461,7 +491,7 @@ main {
   border: 10px solid #70462f;
   box-shadow:
     inset 0 0 0 3px #c9a66b,
-    0 12px 25px rgba(50, 35, 20, .2);
+    0 12px 25px rgba(0,0,0,.25);
 }
 
 .board-heading {
@@ -482,7 +512,7 @@ main {
 
 .memory-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
   gap: 20px;
   padding: 25px 5px;
 }
@@ -500,7 +530,7 @@ main {
 .memory-item {
   padding: 9px 9px 15px;
   background: #fff8ed;
-  box-shadow: 2px 5px 12px rgba(50, 35, 20, .18);
+  box-shadow: 2px 5px 12px rgba(0,0,0,.18);
   transform: rotate(-2deg);
   transition: transform .3s ease;
 }
@@ -531,9 +561,9 @@ main {
   max-width: 540px;
   margin: 30px auto;
   padding: 25px;
-  background: rgba(255, 248, 237, .85);
+  background: rgba(255,248,237,.94);
   border: 1px solid var(--gold);
-  box-shadow: 0 8px 20px rgba(50, 35, 20, .08);
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
 }
 
 .upload-card h2,
@@ -561,7 +591,7 @@ textarea {
   border-radius: 2px;
   color: var(--ink);
   background: #fffaf2;
-  font-family: Georgia, serif;
+  font-family: Georgia,serif;
   font-size: 13px;
 }
 
@@ -572,17 +602,17 @@ textarea {
 
 input:focus,
 textarea:focus {
-  outline: 2px solid rgba(201, 166, 107, .45);
+  outline: 2px solid rgba(201,166,107,.45);
   border-color: var(--gold);
 }
 
-/* WISH TREE */
+/* CHRISTMAS WISH TREE */
 
 .wish-tree-scene {
   position: relative;
-  width: min(440px, 95%);
+  width: min(520px,95%);
   margin: 35px auto 15px;
-  padding-top: 30px;
+  padding-top: 25px;
 }
 
 .tree-star {
@@ -590,66 +620,45 @@ textarea:focus {
   z-index: 3;
   color: #d1a94f;
   font-size: 43px;
-  text-shadow: 0 0 15px rgba(255, 210, 105, .7);
+  text-shadow: 0 0 15px rgba(255,210,105,.7);
   animation: starGlow 2s infinite alternate;
 }
 
 @keyframes starGlow {
-  from { transform: scale(1); opacity: .8; }
-  to { transform: scale(1.15); opacity: 1; }
+  from {
+    transform: scale(1);
+    opacity: .8;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
 }
+
+/* YOUR CHRISTMAS TREE IMAGE */
 
 .christmas-tree {
   position: relative;
   width: 100%;
-  height: 340px;
+  max-width: 460px;
+  margin: 0 auto;
 }
 
-.tree-layer {
-  position: absolute;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform: translateX(-50%);
-  border-left: solid transparent;
-  border-right: solid transparent;
-  border-bottom: solid var(--evergreen);
-  filter: drop-shadow(0 5px 3px rgba(0,0,0,.12));
+.tree-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 15px rgba(0,0,0,.25));
 }
 
-.layer-one {
-  top: 0;
-  border-left-width: 85px;
-  border-right-width: 85px;
-  border-bottom-width: 145px;
-}
-
-.layer-two {
-  top: 85px;
-  border-left-width: 135px;
-  border-right-width: 135px;
-  border-bottom-width: 165px;
-}
-
-.layer-three {
-  top: 175px;
-  border-left-width: 180px;
-  border-right-width: 180px;
-  border-bottom-width: 165px;
-}
-
-.tree-trunk {
-  width: 55px;
-  height: 55px;
-  margin: -4px auto 0;
-  background: #795035;
-  border: 3px solid #5c3827;
-}
+/* WISH ORNAMENTS */
 
 .ornament-board {
   position: absolute;
-  inset: 30px 10px 0;
-  z-index: 2;
+  inset: 12% 12% 12%;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .ornament {
@@ -665,9 +674,10 @@ textarea:focus {
   color: #fff4db;
   background: var(--cranberry);
   box-shadow: 0 3px 8px rgba(0,0,0,.25);
-  font-family: Georgia, serif;
+  font-family: Georgia,serif;
   font-size: 10px;
   cursor: pointer;
+  pointer-events: auto;
   transition: transform .3s ease;
 }
 
@@ -686,7 +696,7 @@ textarea:focus {
 }
 
 .tree-caption {
-  color: var(--evergreen);
+  color: var(--cream);
   font-size: 12px;
   font-style: italic;
 }
@@ -698,7 +708,7 @@ textarea:focus {
   padding: 30px;
   background: var(--cream);
   border: 2px solid var(--gold);
-  box-shadow: 0 12px 25px rgba(0,0,0,.15);
+  box-shadow: 0 12px 25px rgba(0,0,0,.2);
   animation: pageArrival .4s ease;
 }
 
@@ -720,15 +730,15 @@ textarea:focus {
 .tree-footer {
   max-width: 570px;
   margin: 25px auto;
-  color: var(--cinnamon);
+  color: var(--cream);
   font-style: italic;
 }
 
-/* CRAWFORD FAMILY PHOTO */
+/* THE CRAWFORDS FAMILY FRAME */
 
 .crawfords-frame {
   position: relative;
-  width: min(440px, 90%);
+  width: min(440px,90%);
   margin: 35px auto;
   padding: 25px 22px;
   background: #e8d5b6;
@@ -736,7 +746,7 @@ textarea:focus {
   box-shadow:
     0 0 0 5px #f5e8d3,
     0 0 0 8px #8b4e2f,
-    0 15px 35px rgba(40, 28, 18, .25);
+    0 15px 35px rgba(0,0,0,.3);
 }
 
 .family-photo-frame {
@@ -776,14 +786,18 @@ textarea:focus {
 .closing-letter {
   max-width: 580px;
   margin: 30px auto;
+  padding: 15px;
+  color: var(--cream);
+  text-shadow: 0 2px 5px rgba(0,0,0,.45);
 }
 
 .closing-letter h2 {
   margin: 25px 0 5px;
+  color: #f2d5a0;
 }
 
 .final-greeting {
-  color: var(--cranberry);
+  color: #f2d5a0;
   font-family: "Miss Fajardose", cursive;
   font-size: 43px;
 }
@@ -802,8 +816,8 @@ textarea:focus {
   transform: translateX(-50%);
   border: 1px solid rgba(201,166,107,.7);
   border-radius: 30px;
-  background: rgba(255, 248, 237, .92);
-  box-shadow: 0 5px 20px rgba(0,0,0,.12);
+  background: rgba(255,248,237,.92);
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
   backdrop-filter: blur(8px);
 }
 
@@ -844,24 +858,28 @@ textarea:focus {
 
 @keyframes snowFall {
   0% {
-    transform: translate3d(0, -10px, 0) rotate(0);
+    transform: translate3d(0,-10px,0) rotate(0);
     opacity: 0;
   }
+
   10% {
     opacity: .9;
   }
+
   90% {
     opacity: .8;
   }
+
   100% {
-    transform: translate3d(35px, 105vh, 0) rotate(360deg);
+    transform: translate3d(35px,105vh,0) rotate(360deg);
     opacity: 0;
   }
 }
 
-/* SMALL SCREENS */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 600px) {
+
   .site-header {
     padding: 13px 5%;
   }
@@ -871,7 +889,7 @@ textarea:focus {
   }
 
   main {
-    padding: 20px 10px 80px;
+    padding: 20px 10px 85px;
   }
 
   .page {
@@ -895,21 +913,6 @@ textarea:focus {
     border-width: 7px;
   }
 
-  .layer-one {
-    border-left-width: 70px;
-    border-right-width: 70px;
-  }
-
-  .layer-two {
-    border-left-width: 115px;
-    border-right-width: 115px;
-  }
-
-  .layer-three {
-    border-left-width: 150px;
-    border-right-width: 150px;
-  }
-
   .ornament {
     width: 36px;
     height: 36px;
@@ -918,5 +921,18 @@ textarea:focus {
 
   .page-navigation {
     bottom: 12px;
+  }
+
+  .crawfords-frame {
+    width: 88%;
+  }
+}
+
+/* MOBILE BACKGROUND FIX */
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    background-position: center top;
   }
 }
